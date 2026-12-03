@@ -1,563 +1,788 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="no-js">
 <head>
 <meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-<title>Omkar Khurd — AI Engineer</title>
-<script src="https://cdn.tailwindcss.com"></script>
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/space-grotesk@5.0.0/index.css">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter@5.0.0/index.css">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/jetbrains-mono@5.0.0/index.css">
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Omkar Khurd — AI Engineer · Agentic AI, LLM Fine-Tuning, RAG</title>
+<meta name="description" content="Omkar Khurd is an AI Engineer in Hyderabad building production agentic AI (AWS Strands Agents, Bedrock AgentCore, MCP), fine-tuned LLMs and RAG systems, and founder of GenIntAI Lab research on efficient model architectures." />
+<meta name="theme-color" content="#FBF8F3" />
+<meta property="og:type" content="website" />
+<meta property="og:title" content="Omkar Khurd — AI Engineer" />
+<meta property="og:description" content="Production agentic AI, fine-tuned LLMs and RAG. Research on tree-memory, ternary models and weight compression at GenIntAI Lab." />
+<meta name="twitter:card" content="summary" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%231A1A1A'/%3E%3Ctext x='32' y='44' font-family='Arial' font-weight='700' font-size='34' text-anchor='middle' fill='%23FF6B4A'%3EO%3C/text%3E%3C/svg%3E" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+<script>document.documentElement.className='js';</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": "Omkar Khurd",
+  "jobTitle": "AI Engineer",
+  "worksFor": { "@type": "Organization", "name": "BostonLogix LLP" },
+  "address": { "@type": "PostalAddress", "addressLocality": "Hyderabad", "addressCountry": "IN" },
+  "email": "mailto:omkarkhurd7620@gmail.com",
+  "url": "https://omkar-74430.github.io/Profilo/",
+  "sameAs": [
+    "https://www.linkedin.com/in/omkar-khurd-98a631166/",
+    "https://github.com/Omkar-74430",
+    "https://huggingface.co/Om-7387",
+    "https://medium.com/@omkarkhurd7387",
+    "https://genintai.in"
+  ]
+}
+</script>
 <style>
   :root {
+    color-scheme: light;
     --bg: #FBF8F3;
     --bg-2: #F3EEE6;
     --ink: #1A1A1A;
-    --ink-soft: #4A4A4A;
+    --soft: #4A4A4A;
+    --muted: #6B6B6B;
     --accent: #FF6B4A;
     --accent-2: #6C5CE7;
     --accent-3: #00B894;
-    --card: rgba(255,255,255,0.6);
-    --border: rgba(26,26,26,0.08);
+    --accent-4: #FFB84D;
+    --accent-ink: #C93E1E;
+    --violet-ink: #5545D0;
+    --mint-ink: #00765F;
+    --card: rgba(255,255,255,0.66);
+    --card-solid: #FFFFFF;
+    --border: rgba(26,26,26,0.09);
+    --border-strong: rgba(26,26,26,0.18);
+    --tint-coral: #FFD9CC;
+    --tint-violet: #DDD2FF;
+    --tint-mint: #C9F1E3;
+    --tint-amber: #FFE6BD;
+    --shadow: 0 18px 40px -22px rgba(26,26,26,0.35);
+    --blob-1: #FFD4C4; --blob-2: #D4C5FF; --blob-3: #C4F0E0;
+    --f-display: 'Space Grotesk', 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+    --f-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    --nav-bg: rgba(251,248,243,0.78);
+    --heat-0: rgba(26,26,26,0.07); --heat-1: #FFD0C2; --heat-2: #FF9E86; --heat-3: #FF6B4A; --heat-4: #C93E1E;
   }
-  * { -webkit-font-smoothing: antialiased; }
-  html { scroll-behavior: smooth; }
+
+  *, *::before, *::after { box-sizing: border-box; }
+  html { scroll-behavior: smooth; scroll-padding-top: 90px; -webkit-text-size-adjust: 100%; }
   body {
-    font-family: 'Inter', sans-serif;
-    background: var(--bg);
-    color: var(--ink);
-    overflow-x: hidden;
-    cursor: none;
+    margin: 0; font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+    background: var(--bg); color: var(--ink); line-height: 1.6; overflow-x: hidden;
+    -webkit-font-smoothing: antialiased; transition: background .35s ease, color .35s ease;
   }
-  h1, h2, h3, h4, .display { font-family: 'Space Grotesk', sans-serif; letter-spacing: -0.02em; }
-  .mono { font-family: 'JetBrains Mono', monospace; }
+  h1, h2, h3, h4, .display { font-family: var(--f-display); letter-spacing: -0.02em; margin: 0; }
+  p { margin: 0; }
+  a { color: inherit; text-decoration: none; }
+  ul { margin: 0; padding: 0; list-style: none; }
+  button { font: inherit; color: inherit; cursor: pointer; background: none; border: 0; padding: 0; }
+  .mono { font-family: var(--f-mono); }
+  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  ::selection { background: var(--accent); color: #fff; }
+  :focus-visible { outline: 2px solid var(--accent-2); outline-offset: 3px; border-radius: 8px; }
+  svg.i { width: 1em; height: 1em; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; flex-shrink: 0; }
+  svg.i.fill { fill: currentColor; stroke: none; }
 
-  /* Custom cursor */
-  .cursor-dot, .cursor-ring {
-    position: fixed; top: 0; left: 0; pointer-events: none; z-index: 9999;
-    transform: translate(-50%, -50%); transition: transform 0.15s ease;
-  }
-  .cursor-dot { width: 6px; height: 6px; background: var(--ink); border-radius: 50%; }
-  .cursor-ring { width: 32px; height: 32px; border: 1.5px solid var(--ink); border-radius: 50%;
-    transition: transform 0.2s ease, width 0.2s, height 0.2s, background 0.2s; }
-  .cursor-ring.hover { width: 56px; height: 56px; background: rgba(255,107,74,0.15); border-color: var(--accent); }
+  .skip { position: fixed; top: -60px; left: 16px; z-index: 300; background: var(--ink); color: var(--bg); padding: 10px 16px; border-radius: 10px; transition: top .2s; }
+  .skip:focus { top: 12px; }
 
-  /* Animated background blobs */
-  .blob {
-    position: fixed; border-radius: 50%; filter: blur(80px); opacity: 0.55; z-index: 0;
-    animation: float 20s ease-in-out infinite;
-  }
-  .blob-1 { width: 500px; height: 500px; background: #FFD4C4; top: -150px; left: -150px; }
-  .blob-2 { width: 600px; height: 600px; background: #D4C5FF; top: 40%; right: -200px; animation-delay: -5s; }
-  .blob-3 { width: 450px; height: 450px; background: #C4F0E0; bottom: -100px; left: 20%; animation-delay: -10s; }
-  @keyframes float {
-    0%,100% { transform: translate(0,0) scale(1); }
-    33% { transform: translate(40px,-30px) scale(1.05); }
-    66% { transform: translate(-30px,40px) scale(0.95); }
+  /* Ambient background */
+  .blob { position: fixed; border-radius: 50%; filter: blur(90px); opacity: .55; z-index: 0; pointer-events: none; animation: float 22s ease-in-out infinite; }
+  .blob-1 { width: 520px; height: 520px; background: var(--blob-1); top: -160px; left: -160px; }
+  .blob-2 { width: 600px; height: 600px; background: var(--blob-2); top: 38%; right: -220px; animation-delay: -6s; }
+  .blob-3 { width: 460px; height: 460px; background: var(--blob-3); bottom: -120px; left: 18%; animation-delay: -12s; }
+  @keyframes float { 0%,100% { transform: translate(0,0) scale(1); } 33% { transform: translate(40px,-30px) scale(1.05); } 66% { transform: translate(-30px,40px) scale(.95); } }
+  body::before { content: ''; position: fixed; inset: 0; pointer-events: none; z-index: 1; opacity: .035;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
+
+  /* Cursor follower (fine pointers only; native cursor stays) */
+  .cursor-ring { position: fixed; top: 0; left: 0; width: 34px; height: 34px; border: 1.5px solid var(--ink); border-radius: 50%; pointer-events: none; z-index: 400;
+    transform: translate(-50%, -50%); opacity: 0; transition: width .2s, height .2s, background .2s, opacity .3s; mix-blend-mode: difference; border-color: #fff; }
+  .cursor-ring.on { opacity: .7; }
+  .cursor-ring.hover { width: 58px; height: 58px; background: rgba(255,255,255,.18); }
+  @media (pointer: coarse), (prefers-reduced-motion: reduce) { .cursor-ring { display: none; } }
+
+  .progress { position: fixed; top: 0; left: 0; right: 0; height: 3px; z-index: 250; transform-origin: left; transform: scaleX(0); background: linear-gradient(90deg, var(--accent), var(--accent-2), var(--accent-3)); }
+
+  /* Layout */
+  .wrap { max-width: 1200px; margin: 0 auto; padding: 0 clamp(20px, 4vw, 48px); position: relative; z-index: 2; }
+  section { position: relative; z-index: 2; padding: clamp(70px, 10vw, 130px) 0; }
+  .label { display: inline-flex; align-items: center; gap: 10px; font-family: var(--f-mono); font-size: .74rem; text-transform: uppercase; letter-spacing: .15em; color: var(--muted); margin-bottom: 20px; }
+  .label::before { content: ''; width: 26px; height: 1px; background: currentColor; }
+  h2.title { font-size: clamp(2.3rem, 6vw, 4.8rem); line-height: .98; font-weight: 700; margin-bottom: 18px; }
+  h2.title em { font-style: italic; font-weight: 600; }
+  .lede { font-size: clamp(1rem, 1.5vw, 1.15rem); color: var(--soft); max-width: 62ch; }
+  .sec-head { margin-bottom: clamp(32px, 5vw, 56px); }
+  .c-accent { color: var(--accent-ink); } .c-violet { color: var(--violet-ink); } .c-mint { color: var(--mint-ink); }
+
+  /* Cards, buttons, chips */
+  .card { background: var(--card); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); border: 1px solid var(--border); border-radius: 24px; padding: clamp(20px, 3vw, 32px); transition: transform .35s cubic-bezier(.4,0,.2,1), box-shadow .35s, border-color .35s, opacity .3s; }
+  .card.lift:hover { transform: translateY(-5px); box-shadow: var(--shadow); border-color: var(--border-strong); }
+  .tint-coral { background: var(--tint-coral); } .tint-violet { background: var(--tint-violet); } .tint-mint { background: var(--tint-mint); } .tint-amber { background: var(--tint-amber); }
+  .btn { display: inline-flex; align-items: center; gap: 10px; padding: 12px 22px; border-radius: 999px; font-weight: 500; font-size: .94rem; border: 1px solid transparent; transition: transform .25s, background .25s, box-shadow .25s; will-change: transform; }
+  .btn-primary { background: var(--ink); color: var(--bg); }
+  .btn-primary:hover { box-shadow: 0 10px 26px -10px var(--ink); }
+  .btn-ghost { border-color: var(--border-strong); background: var(--card); }
+  .btn-ghost:hover { background: var(--card-solid); }
+  .btn-sm { padding: 8px 16px; font-size: .84rem; }
+  .pill { display: inline-block; padding: 3px 12px; border-radius: 999px; font-size: .72rem; font-family: var(--f-mono); background: var(--bg-2); color: var(--soft); border: 1px solid var(--border); }
+  .pill.solid { border: 0; color: var(--ink); }
+  .metrics { display: flex; flex-wrap: wrap; gap: 10px; margin: 18px 0 4px; }
+  .metric { background: var(--bg-2); border: 1px solid var(--border); border-radius: 14px; padding: 10px 16px; min-width: 112px; }
+  .metric b { display: block; font-family: var(--f-display); font-size: 1.5rem; line-height: 1.1; }
+  .metric span { font-size: .72rem; color: var(--muted); font-family: var(--f-mono); text-transform: uppercase; letter-spacing: .06em; }
+
+  .tag { display: inline-flex; align-items: center; padding: 6px 13px; border-radius: 999px; font-size: .8rem; background: rgba(255,255,255,.55); border: 1px solid var(--border); transition: transform .2s, box-shadow .2s, background .2s, border-color .2s; }
+  button.tag:hover { transform: translateY(-2px); box-shadow: 0 8px 18px -10px rgba(0,0,0,.4); border-color: var(--border-strong); }
+  button.tag[aria-pressed="true"] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+  .tag-row { display: flex; flex-wrap: wrap; gap: 8px; }
+  .code-tag { font-family: var(--f-mono); font-size: .72rem; padding: 4px 9px; border-radius: 7px; background: var(--bg-2); border: 1px solid var(--border); color: var(--soft); }
+
+  /* Reveal */
+  .js .reveal { opacity: 0; transform: translateY(26px); transition: opacity .8s ease var(--d, 0s), transform .8s ease var(--d, 0s); }
+  .js .reveal.in { opacity: 1; transform: none; }
+
+  /* Header / nav */
+  header.nav { position: fixed; inset: 0 0 auto 0; z-index: 200; padding: 14px 0; transition: background .3s, backdrop-filter .3s, border-color .3s; border-bottom: 1px solid transparent; }
+  header.nav.stuck { background: var(--nav-bg); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); border-bottom-color: var(--border); }
+  .nav-in { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: 600; font-family: var(--f-display); }
+  .brand-mark { width: 36px; height: 36px; border-radius: 11px; background: var(--ink); color: var(--bg); display: grid; place-items: center; font-weight: 700; }
+  nav.links { display: flex; align-items: center; gap: 4px; }
+  nav.links a { position: relative; padding: 8px 14px; font-size: .9rem; border-radius: 999px; color: var(--soft); transition: color .2s, background .2s; }
+  nav.links a:hover { color: var(--ink); background: var(--card); }
+  nav.links a[aria-current="true"] { color: var(--ink); background: var(--card-solid); box-shadow: 0 1px 0 var(--border), 0 4px 14px -8px rgba(0,0,0,.25); }
+  .nav-tools { display: flex; align-items: center; gap: 8px; }
+  .icon-btn { width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center; border: 1px solid var(--border); background: var(--card); transition: background .2s, transform .2s; font-size: 1.05rem; }
+  .icon-btn:hover { background: var(--card-solid); transform: translateY(-1px); }
+  .kbd-btn { display: inline-flex; align-items: center; gap: 8px; height: 40px; padding: 0 12px; border-radius: 12px; border: 1px solid var(--border); background: var(--card); font-size: .82rem; color: var(--muted); }
+  .kbd-btn kbd { font-family: var(--f-mono); font-size: .7rem; border: 1px solid var(--border-strong); border-radius: 5px; padding: 1px 6px; color: var(--soft); }
+  #menuBtn { display: none; }
+  @media (max-width: 960px) {
+    nav.links { position: fixed; inset: 64px 0 auto 0; flex-direction: column; align-items: stretch; gap: 2px; padding: 16px 20px 24px; background: var(--bg); border-bottom: 1px solid var(--border);
+      transform: translateY(-12px); opacity: 0; pointer-events: none; transition: transform .25s, opacity .25s; box-shadow: var(--shadow); }
+    header.nav.open nav.links { transform: none; opacity: 1; pointer-events: auto; }
+    nav.links a { padding: 14px 16px; font-size: 1.05rem; }
+    #menuBtn { display: grid; }
+    .kbd-btn span.txt, .kbd-btn kbd { display: none; }
+    .kbd-btn { width: 40px; padding: 0; justify-content: center; }
+    .brand .name { display: none; }
   }
 
-  /* Grain overlay */
-  .grain::before {
-    content: ''; position: fixed; inset: 0; pointer-events: none; z-index: 1; opacity: 0.04;
-    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-  }
+  /* Hero */
+  #top { min-height: 100svh; padding-top: 130px; padding-bottom: 60px; display: flex; align-items: center; }
+  #top > .wrap { width: 100%; min-width: 0; }
+  .hero-grid > * { min-width: 0; }
+  .about-grid > *, .contact-split > *, .cred-grid > * { min-width: 0; }
+  .hero-grid { display: grid; grid-template-columns: 1.35fr 1fr; gap: clamp(24px, 4vw, 56px); align-items: start; }
+  @media (max-width: 960px) { .hero-grid { grid-template-columns: 1fr; } }
+  .status { display: inline-flex; align-items: center; gap: 10px; padding: 7px 14px 7px 12px; border-radius: 999px; background: var(--card); border: 1px solid var(--border); font-size: .78rem; margin-bottom: 26px; }
+  .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--accent-3); position: relative; flex-shrink: 0; }
+  .dot::after { content: ''; position: absolute; inset: -4px; border-radius: 50%; background: var(--accent-3); opacity: .3; animation: pulse 2s ease infinite; }
+  @keyframes pulse { 0%,100% { transform: scale(1); opacity: .3; } 50% { transform: scale(1.7); opacity: 0; } }
+  .hello { font-family: var(--f-mono); color: var(--muted); font-size: .9rem; margin-bottom: 8px; }
+  h1.hero-title { font-size: clamp(3.6rem, 11.5vw, 9rem); line-height: .88; font-weight: 700; }
+  .grad { background: linear-gradient(120deg, var(--ink) 0%, var(--accent) 48%, var(--accent-2) 100%); -webkit-background-clip: text; background-clip: text; color: transparent; background-size: 200% 200%; animation: shift 9s ease infinite; padding-bottom: .08em; }
+  @keyframes shift { 0%,100% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } }
+  .typed-line { margin-top: 22px; font-size: clamp(1.15rem, 2.4vw, 1.6rem); font-family: var(--f-display); color: var(--soft); min-height: 2.2em; }
+  .typed-line b { color: var(--ink); font-weight: 600; }
+  .caret { display: inline-block; width: 2px; height: 1.05em; background: var(--accent); margin-left: 3px; vertical-align: -0.15em; animation: blink 1s steps(1) infinite; }
+  @keyframes blink { 50% { opacity: 0; } }
+  .hero-lead { margin-top: 10px; max-width: 58ch; color: var(--soft); font-size: 1.08rem; }
+  .hero-lead strong { color: var(--ink); font-weight: 500; }
+  .cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
+  .socials { display: flex; gap: 8px; margin-top: 22px; }
 
-  /* Glass card */
-  .glass {
-    background: var(--card);
-    backdrop-filter: blur(20px);
-    -webkit-backdrop-filter: blur(20px);
-    border: 1px solid var(--border);
-    border-radius: 24px;
-  }
+  .live-card { padding: 22px; position: relative; overflow: hidden; }
+  .live-card::before { content: ''; position: absolute; inset: 0 0 auto 0; height: 3px; background: linear-gradient(90deg, var(--accent), var(--accent-2), var(--accent-3)); }
+  .live-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; }
+  .badge { display: inline-flex; align-items: center; gap: 7px; font-family: var(--f-mono); font-size: .68rem; letter-spacing: .1em; text-transform: uppercase; padding: 4px 10px; border-radius: 999px; background: var(--bg-2); color: var(--muted); border: 1px solid var(--border); }
+  .badge::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: var(--muted); }
+  [data-state="live"] .badge { color: var(--mint-ink); } [data-state="live"] .badge::before { background: var(--accent-3); animation: pulse 2s infinite; }
+  [data-state="snapshot"] .badge { color: var(--accent-ink); } [data-state="snapshot"] .badge::before { background: var(--accent-4); }
+  .live-rows { display: grid; gap: 2px; }
+  .live-row { display: flex; align-items: baseline; justify-content: space-between; gap: 14px; padding: 11px 0; border-bottom: 1px dashed var(--border); font-size: .9rem; }
+  .live-row:last-child { border: 0; }
+  .live-row .k { color: var(--muted); font-size: .76rem; font-family: var(--f-mono); text-transform: uppercase; letter-spacing: .06em; white-space: nowrap; }
+  .live-row .v { text-align: right; font-weight: 500; min-width: 0; overflow-wrap: anywhere; }
+  .live-row .v small { display: block; color: var(--muted); font-weight: 400; font-size: .74rem; }
+  .big-clock { font-family: var(--f-display); font-size: 2.4rem; font-weight: 600; line-height: 1; font-variant-numeric: tabular-nums; }
+
+  .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-top: clamp(40px, 7vw, 80px); }
+  @media (max-width: 800px) { .stats { grid-template-columns: repeat(2, 1fr); } }
+  .stat { padding: 22px 24px; }
+  .stat .num { font-family: var(--f-display); font-size: clamp(2rem, 4vw, 2.9rem); font-weight: 700; line-height: 1; font-variant-numeric: tabular-nums; }
+  .stat .cap { margin-top: 8px; font-size: .72rem; color: var(--muted); font-family: var(--f-mono); text-transform: uppercase; letter-spacing: .06em; line-height: 1.4; }
+  .stat .src { font-size: .72rem; color: var(--muted); margin-top: 4px; }
 
   /* Marquee */
-  .marquee { display: flex; overflow: hidden; gap: 3rem; mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent); }
-  .marquee-track { display: flex; gap: 3rem; animation: scroll 30s linear infinite; flex-shrink: 0; }
-  @keyframes scroll { to { transform: translateX(-100%); } }
+  .marquee-wrap { position: relative; z-index: 2; border-block: 1px solid var(--border); padding: 22px 0; overflow: hidden; mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
+  .marquee-track { display: flex; width: max-content; animation: scroll 42s linear infinite; }
+  .marquee-wrap:hover .marquee-track { animation-play-state: paused; }
+  .marquee-track span { font-family: var(--f-display); font-weight: 700; font-size: clamp(1.8rem, 4.5vw, 3.4rem); white-space: nowrap; padding-right: 2.4rem; }
+  .marquee-track span::after { content: '✦'; margin-left: 2.4rem; color: var(--accent); font-size: .6em; vertical-align: .2em; }
+  @keyframes scroll { to { transform: translateX(-50%); } }
 
-  /* Bento grid */
-  .bento { display: grid; grid-template-columns: repeat(6, 1fr); gap: 1rem; }
-  @media (max-width: 900px) { .bento { grid-template-columns: repeat(2, 1fr); } }
+  /* About */
+  .about-grid { display: grid; grid-template-columns: 1.4fr 1fr; gap: clamp(28px, 4vw, 56px); align-items: start; }
+  @media (max-width: 960px) { .about-grid { grid-template-columns: 1fr; } }
+  .about-copy p { color: var(--soft); font-size: 1.08rem; margin-bottom: 18px; }
+  .about-copy p strong { color: var(--ink); font-weight: 500; }
+  .profile { position: sticky; top: 100px; }
+  @media (max-width: 960px) { .profile { position: static; } }
+  .avatar { width: 54px; height: 54px; border-radius: 50%; background: linear-gradient(135deg, var(--tint-coral), var(--tint-violet)); display: grid; place-items: center; font-family: var(--f-display); font-weight: 700; font-size: 1.15rem; border: 1px solid var(--border); }
+  .facts { margin: 20px 0; display: grid; gap: 0; }
+  .facts li { display: flex; gap: 12px; align-items: flex-start; padding: 11px 0; border-bottom: 1px solid var(--border); font-size: .9rem; }
+  .facts li:last-child { border: 0; }
+  .facts .i { margin-top: 3px; color: var(--muted); }
+  .now-list { display: grid; gap: 10px; margin-top: 8px; }
+  .now-list li { display: flex; gap: 10px; font-size: .88rem; color: var(--soft); }
+  .now-list li::before { content: ''; flex: 0 0 7px; height: 7px; margin-top: 8px; border-radius: 50%; background: var(--accent); }
+  .now-list li:nth-child(2n)::before { background: var(--accent-2); } .now-list li:nth-child(3n)::before { background: var(--accent-3); }
+  .now-list b { color: var(--ink); font-weight: 500; }
 
-  /* Reveal animations */
-  .reveal { opacity: 0; transform: translateY(30px); transition: opacity 0.8s ease, transform 0.8s ease; }
-  .reveal.in { opacity: 1; transform: translateY(0); }
+  .lifecycle { margin-top: clamp(36px, 5vw, 60px); }
+  .lc-steps { display: grid; grid-template-columns: repeat(7, 1fr); gap: 8px; margin-top: 16px; counter-reset: lc; }
+  @media (max-width: 960px) { .lc-steps { grid-template-columns: repeat(2, 1fr); } }
+  .lc-step { text-align: left; padding: 16px 14px; border-radius: 18px; background: var(--card); border: 1px solid var(--border); transition: background .25s, transform .25s, border-color .25s; position: relative; counter-increment: lc; min-height: 128px; }
+  .lc-step::before { content: '0' counter(lc); font-family: var(--f-mono); font-size: .68rem; color: var(--muted); display: block; margin-bottom: 8px; }
+  .lc-step:hover, .lc-step:focus-visible, .lc-step.active { background: var(--card-solid); transform: translateY(-4px); border-color: var(--accent); }
+  .lc-step b { display: block; font-family: var(--f-display); font-size: 1rem; margin-bottom: 6px; }
+  .lc-step span { font-size: .78rem; color: var(--soft); display: block; line-height: 1.45; }
 
-  /* Tag hover */
-  .tag { transition: all 0.25s cubic-bezier(.4,0,.2,1); }
-  .tag:hover { transform: translateY(-2px); box-shadow: 0 8px 20px -8px rgba(0,0,0,0.15); }
+  /* Experience */
+  .timeline { position: relative; padding-left: clamp(34px, 5vw, 60px); }
+  .timeline::before { content: ''; position: absolute; left: 11px; top: 6px; bottom: 6px; width: 2px; background: linear-gradient(180deg, var(--accent), var(--accent-2), var(--accent-3)); border-radius: 2px; }
+  .t-dot { position: absolute; left: -41px; top: 28px; width: 16px; height: 16px; border-radius: 50%; background: var(--bg); border: 3px solid var(--accent); box-shadow: 0 0 0 5px rgba(255,107,74,.15); }
+  @media (min-width: 700px) { .t-dot { left: -58px; } }
+  .job { position: relative; }
+  .job-head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; align-items: flex-start; }
+  .job h3 { font-size: clamp(1.7rem, 3.6vw, 2.5rem); font-weight: 700; line-height: 1.05; }
+  .job .co { color: var(--soft); margin-top: 4px; }
+  .job .desc { margin-top: 14px; color: var(--soft); max-width: 75ch; font-size: .96rem; }
+  .tenure { font-family: var(--f-mono); font-size: .78rem; color: var(--muted); }
+  .tenure b { color: var(--mint-ink); font-weight: 500; }
+  .acc-toolbar { display: flex; justify-content: space-between; align-items: center; margin: 26px 0 8px; gap: 12px; flex-wrap: wrap; }
+  details.acc { border-top: 1px solid var(--border); }
+  details.acc:last-of-type { border-bottom: 1px solid var(--border); }
+  details.acc summary { list-style: none; cursor: pointer; display: flex; gap: 14px; align-items: flex-start; padding: 18px 4px; border-radius: 12px; }
+  details.acc summary::-webkit-details-marker { display: none; }
+  details.acc summary:hover .acc-title { color: var(--accent-ink); }
+  .acc-icon { width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; color: #fff; font-size: .9rem; flex-shrink: 0; margin-top: 2px; transition: transform .3s; }
+  details[open] > summary .acc-icon { transform: rotate(45deg); }
+  .acc-title { font-family: var(--f-display); font-weight: 600; font-size: 1.15rem; transition: color .2s; }
+  .acc-sub { color: var(--soft); font-size: .9rem; margin-top: 2px; }
+  .acc-body { padding: 4px 4px 26px 44px; }
+  .acc-body ul { display: grid; gap: 10px; margin: 0 0 14px; }
+  .acc-body li { position: relative; padding-left: 18px; font-size: .94rem; color: var(--soft); }
+  .acc-body li::before { content: ''; position: absolute; left: 0; top: .62em; width: 7px; height: 7px; border-radius: 2px; background: var(--accent); transform: rotate(45deg); }
+  .acc-body li strong { color: var(--ink); font-weight: 500; }
+  @media (max-width: 600px) { .acc-body { padding-left: 4px; } }
 
-  /* Magnetic button */
-  .magnetic { transition: transform 0.3s cubic-bezier(.4,0,.2,1); }
+  .flow { display: flex; flex-wrap: wrap; align-items: stretch; gap: 8px; margin: 18px 0 12px; }
+  .node { flex: 1 1 150px; border-radius: 16px; padding: 12px 14px; background: var(--bg-2); border: 1px solid var(--border); font-size: .85rem; font-weight: 500; }
+  .node small { display: block; font-weight: 400; color: var(--muted); font-size: .74rem; margin-top: 2px; line-height: 1.35; }
+  .node.hot { background: var(--tint-coral); border-color: var(--accent); }
+  .flow .arr { align-self: center; color: var(--muted); font-family: var(--f-mono); }
+  @media (max-width: 700px) { .flow .arr { display: none; } }
+  .sats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  @media (max-width: 700px) { .sats { grid-template-columns: 1fr; } }
+  .sat { border-radius: 16px; padding: 12px 14px; border: 1px dashed var(--border-strong); font-size: .82rem; }
+  .sat b { display: block; font-family: var(--f-display); font-size: .92rem; margin-bottom: 2px; }
+  .sat span { color: var(--soft); }
 
-  /* Timeline */
-  .timeline-line {
-    position: absolute; left: 20px; top: 0; bottom: 0; width: 2px;
-    background: linear-gradient(180deg, var(--accent), var(--accent-2), var(--accent-3));
+  /* Skills */
+  .bento { display: grid; grid-template-columns: repeat(6, 1fr); gap: 14px; }
+  .bento > .card { grid-column: span 2; }
+  .bento > .span-4 { grid-column: span 4; } .bento > .span-3 { grid-column: span 3; } .bento > .span-6 { grid-column: span 6; }
+  @media (max-width: 900px) { .bento { grid-template-columns: repeat(2, 1fr); } .bento > .card, .bento > .span-4, .bento > .span-3 { grid-column: span 2; } .bento > .span-6 { grid-column: span 2; } }
+  .bento h3 { font-size: 1.35rem; margin: 6px 0 16px; }
+  .bento .cap { font-family: var(--f-mono); font-size: .7rem; text-transform: uppercase; letter-spacing: .1em; color: var(--soft); }
+  .skill-hint { display: flex; align-items: center; gap: 10px; margin-top: 14px; font-size: .85rem; color: var(--muted); }
+
+  /* Projects */
+  .filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; align-items: center; }
+  .chip { padding: 8px 16px; border-radius: 999px; border: 1px solid var(--border-strong); font-size: .85rem; background: var(--card); transition: all .2s; }
+  .chip:hover { background: var(--card-solid); }
+  .chip[aria-pressed="true"] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+  .chip .n { font-family: var(--f-mono); font-size: .7rem; opacity: .65; margin-left: 6px; }
+  .skill-filter { display: none; align-items: center; gap: 10px; margin-bottom: 18px; padding: 10px 16px; border-radius: 14px; background: var(--tint-violet); font-size: .88rem; }
+  .skill-filter.on { display: flex; }
+  .skill-filter button { margin-left: auto; text-decoration: underline; }
+  .proj-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 14px; }
+  .proj { grid-column: span 3; display: flex; flex-direction: column; }
+  .proj.wide { grid-column: span 6; }
+  .proj.third { grid-column: span 2; }
+  @media (max-width: 1000px) { .proj, .proj.third { grid-column: span 3; } }
+  @media (max-width: 700px) { .proj, .proj.third, .proj.wide { grid-column: span 6; } }
+  .proj[hidden] { display: none; }
+  .proj.dim { opacity: .3; filter: saturate(.5); }
+  .proj.match { border-color: var(--accent-2); box-shadow: 0 0 0 3px rgba(108,92,231,.18); }
+  .proj-top { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 18px; }
+  .ico { width: 50px; height: 50px; border-radius: 16px; display: grid; place-items: center; color: #fff; font-size: 1.35rem; }
+  .ico.c1 { background: linear-gradient(135deg, #FF9E86, #FF6B4A); } .ico.c2 { background: linear-gradient(135deg, #A99BFF, #6C5CE7); } .ico.c3 { background: linear-gradient(135deg, #3ED9B4, #00A383); } .ico.c4 { background: linear-gradient(135deg, #FFC866, #FF8C1A); } .ico.c5 { background: linear-gradient(135deg, #FF8FB5, #E0457F); } .ico.c6 { background: linear-gradient(135deg, #5B5B66, #1A1A1A); }
+  .proj .kind { font-family: var(--f-mono); font-size: .7rem; color: var(--muted); text-transform: uppercase; letter-spacing: .08em; margin-bottom: 6px; }
+  .proj h3 { font-size: 1.6rem; line-height: 1.12; margin-bottom: 10px; }
+  .proj p { color: var(--soft); font-size: .93rem; margin-bottom: 16px; }
+  .proj .tags { margin-top: auto; display: flex; flex-wrap: wrap; gap: 6px; }
+  .proj .links { display: flex; gap: 14px; margin-top: 16px; flex-wrap: wrap; font-size: .85rem; }
+  .proj .links a { display: inline-flex; gap: 6px; align-items: center; color: var(--accent-ink); font-weight: 500; }
+  .proj .links a:hover { text-decoration: underline; }
+  .ext { transition: transform .35s; } .proj:hover .ext, a:hover > .ext { transform: translate(3px, -3px); }
+  .proj ul.bul { display: grid; gap: 7px; margin-bottom: 16px; }
+  .proj ul.bul li { font-size: .9rem; color: var(--soft); padding-left: 16px; position: relative; }
+  .proj ul.bul li::before { content: '→'; position: absolute; left: 0; color: var(--accent-ink); }
+  .proj-empty { display: none; padding: 40px; text-align: center; color: var(--muted); }
+  .earlier { margin-top: 22px; display: flex; flex-wrap: wrap; gap: 10px; align-items: center; font-size: .88rem; color: var(--muted); }
+
+  /* Research */
+  .res-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+  @media (max-width: 900px) { .res-grid { grid-template-columns: 1fr; } }
+  .res h3 { font-size: 1.7rem; margin: 4px 0 8px; }
+  .res .big { font-family: var(--f-display); font-size: clamp(2.4rem, 5vw, 3.6rem); font-weight: 700; line-height: 1; margin: 18px 0 4px; font-variant-numeric: tabular-nums; }
+  .res .big small { font-size: .38em; font-weight: 500; color: var(--muted); letter-spacing: 0; }
+  .res p.d { color: var(--soft); font-size: .93rem; }
+  .res .status-pill { display: inline-flex; align-items: center; gap: 7px; font-family: var(--f-mono); font-size: .7rem; text-transform: uppercase; letter-spacing: .08em; padding: 4px 10px; border-radius: 999px; background: var(--bg-2); border: 1px solid var(--border); color: var(--soft); }
+  .res .head { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .viz { margin: 18px 0 6px; border-radius: 18px; background: var(--bg-2); border: 1px solid var(--border); padding: 14px; }
+  .viz-cap { font-size: .72rem; color: var(--muted); margin-top: 8px; font-family: var(--f-mono); }
+  .tree-svg { width: 100%; height: auto; display: block; }
+  .tree-svg .edge { stroke: var(--border-strong); stroke-width: 1.5; transition: stroke .25s, stroke-width .25s; }
+  .tree-svg .nd { fill: var(--card-solid); stroke: var(--border-strong); stroke-width: 1.5; transition: fill .25s, stroke .25s; }
+  .tree-svg .edge.hit { stroke: var(--accent); stroke-width: 3; }
+  .tree-svg .nd.hit { fill: var(--accent); stroke: var(--accent); }
+  .bars { display: grid; gap: 12px; }
+  .bar-row .lab { display: flex; justify-content: space-between; font-size: .8rem; margin-bottom: 5px; }
+  .bar { height: 14px; border-radius: 8px; background: var(--border); overflow: hidden; }
+  .bar i { display: block; height: 100%; width: 0; border-radius: 8px; transition: width 1.4s cubic-bezier(.2,.8,.2,1); }
+  .bar.b1 i { background: linear-gradient(90deg, #8C8C99, #5B5B66); } .bar.b2 i { background: linear-gradient(90deg, var(--accent), var(--accent-2)); }
+  .tern { display: grid; grid-template-columns: repeat(24, 1fr); gap: 3px; }
+  .tern span { aspect-ratio: 1; border-radius: 3px; background: var(--border); transition: background .3s; }
+  .tern .p { background: var(--accent); } .tern .n { background: var(--accent-2); }
+  .legend { display: flex; gap: 14px; font-size: .72rem; color: var(--muted); font-family: var(--f-mono); margin-top: 8px; flex-wrap: wrap; align-items: center; }
+  .legend i { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 6px; vertical-align: -1px; }
+  .gce-svg { width: 100%; height: auto; display: block; }
+  .gce-svg .res-dot { fill: var(--accent-2); opacity: .75; transition: opacity .3s, r .3s; }
+  .gce-svg .anchor { fill: var(--accent); }
+  .gce-svg .link { stroke: var(--border-strong); stroke-width: 1; }
+  .gce-svg:hover .res-dot { opacity: 1; }
+  .res .links { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 16px; font-size: .85rem; }
+  .res .links a { color: var(--accent-ink); font-weight: 500; display: inline-flex; gap: 6px; align-items: center; }
+  .res .links a:hover { text-decoration: underline; }
+  .explore { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 14px; }
+  @media (max-width: 900px) { .explore { grid-template-columns: 1fr; } }
+  .explore .card { padding: 22px; } .explore h4 { font-size: 1.1rem; margin: 6px 0; } .explore p { font-size: .87rem; color: var(--soft); }
+
+  /* Live */
+  .live-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 14px; }
+  .live-grid > .card { grid-column: span 2; min-width: 0; }
+  .live-grid > .l-4 { grid-column: span 4; } .live-grid > .l-3 { grid-column: span 3; } .live-grid > .l-6 { grid-column: span 6; }
+  @media (max-width: 1000px) { .live-grid > .card, .live-grid > .l-3, .live-grid > .l-4 { grid-column: span 6; } }
+  .panel-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; gap: 10px; }
+  .panel-head h3 { font-size: 1.15rem; display: flex; align-items: center; gap: 10px; }
+  .kpis { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 18px; }
+  .kpi { background: var(--bg-2); border: 1px solid var(--border); border-radius: 14px; padding: 12px 14px; }
+  .kpi b { font-family: var(--f-display); font-size: 1.6rem; display: block; line-height: 1.1; font-variant-numeric: tabular-nums; }
+  .kpi span { font-size: .68rem; text-transform: uppercase; letter-spacing: .07em; color: var(--muted); font-family: var(--f-mono); }
+  .heat-scroll { overflow-x: auto; padding-bottom: 8px; }
+  .heat { display: grid; grid-auto-flow: column; grid-template-rows: repeat(7, 11px); grid-auto-columns: 11px; gap: 3px; width: max-content; }
+  .heat i { width: 11px; height: 11px; border-radius: 3px; background: var(--heat-0); }
+  .heat i.l1 { background: var(--heat-1); } .heat i.l2 { background: var(--heat-2); } .heat i.l3 { background: var(--heat-3); } .heat i.l4 { background: var(--heat-4); }
+  .feed { display: grid; gap: 0; }
+  .feed li { display: flex; gap: 12px; padding: 11px 0; border-bottom: 1px solid var(--border); font-size: .88rem; align-items: flex-start; }
+  .feed li:last-child { border: 0; }
+  .feed .when { margin-left: auto; color: var(--muted); font-size: .74rem; font-family: var(--f-mono); white-space: nowrap; padding-left: 8px; }
+  .feed .what { min-width: 0; overflow-wrap: anywhere; }
+  .feed .what small { display: block; color: var(--muted); font-size: .76rem; }
+  .feed a:hover { text-decoration: underline; }
+  .feed .ic { width: 28px; height: 28px; border-radius: 9px; display: grid; place-items: center; background: var(--bg-2); border: 1px solid var(--border); flex-shrink: 0; font-size: .8rem; }
+  .empty { color: var(--muted); font-size: .88rem; padding: 12px 0; }
+  .fine { margin-top: 18px; font-size: .78rem; color: var(--muted); display: flex; gap: 8px; align-items: flex-start; }
+  .skel { height: 14px; border-radius: 7px; background: linear-gradient(90deg, var(--border), var(--bg-2), var(--border)); background-size: 200% 100%; animation: sk 1.4s linear infinite; margin: 12px 0; }
+  @keyframes sk { to { background-position: -200% 0; } }
+
+  /* Credentials */
+  .cred-grid { display: grid; grid-template-columns: 1.2fr 1fr; gap: clamp(24px, 4vw, 56px); }
+  @media (max-width: 900px) { .cred-grid { grid-template-columns: 1fr; } }
+  .cred-grid h2.title { font-size: clamp(2rem, 4.5vw, 3.2rem); }
+  .cert-list { display: grid; gap: 10px; }
+  .cert { display: flex; gap: 14px; align-items: center; padding: 14px 18px; border-radius: 18px; }
+  .cert .ci { width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center; flex-shrink: 0; color: var(--ink); }
+  .cert b { display: block; font-size: .94rem; font-weight: 600; line-height: 1.3; }
+  .cert span { font-size: .75rem; color: var(--muted); font-family: var(--f-mono); }
+  .edu-list { display: grid; gap: 12px; }
+  .edu { padding: 20px 22px; }
+  .edu .row { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 8px; }
+  .edu h3 { font-size: 1.25rem; } .edu p { font-size: .88rem; color: var(--soft); }
+
+  /* Contact */
+  .contact-card { padding: clamp(28px, 6vw, 72px); background: linear-gradient(135deg, var(--tint-coral), var(--tint-violet) 55%, var(--tint-mint)); border-radius: 36px; border: 1px solid var(--border); position: relative; overflow: hidden; }
+  .contact-card h2 { font-size: clamp(2.8rem, 8vw, 6.4rem); line-height: .92; font-weight: 700; margin-bottom: 22px; }
+  .contact-card h2 em { font-weight: 600; }
+  .contact-split { display: grid; grid-template-columns: 1.1fr 1fr; gap: clamp(20px, 4vw, 48px); margin-top: 30px; }
+  @media (max-width: 900px) { .contact-split { grid-template-columns: 1fr; } }
+  .links-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; align-content: start; }
+  @media (max-width: 480px) { .links-grid { grid-template-columns: 1fr; } }
+  .clink { padding: 16px 18px; border-radius: 18px; background: var(--card); border: 1px solid var(--border); transition: transform .25s, background .25s; display: block; min-width: 0; }
+  .clink:hover { transform: translateY(-3px); background: var(--card-solid); }
+  .clink .k { font-family: var(--f-mono); font-size: .68rem; text-transform: uppercase; letter-spacing: .1em; color: var(--muted); display: flex; justify-content: space-between; align-items: center; }
+  .clink .v { font-weight: 500; font-size: .88rem; margin-top: 4px; overflow-wrap: anywhere; }
+  form.msg { display: grid; gap: 10px; background: var(--card); border: 1px solid var(--border); border-radius: 22px; padding: 22px; }
+  form.msg label { font-size: .76rem; font-family: var(--f-mono); text-transform: uppercase; letter-spacing: .08em; color: var(--muted); }
+  form.msg input, form.msg textarea, form.msg select { width: 100%; margin-top: 5px; padding: 12px 14px; border-radius: 12px; border: 1px solid var(--border-strong); background: var(--card-solid); color: var(--ink); font: inherit; font-size: .94rem; }
+  form.msg textarea { min-height: 110px; resize: vertical; }
+  form.msg input:focus, form.msg textarea:focus, form.msg select:focus { outline: 2px solid var(--accent-2); outline-offset: 1px; }
+  .copy-row { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin-top: 4px; }
+
+  footer { position: relative; z-index: 2; border-top: 1px solid var(--border); padding: 32px 0 44px; }
+  .foot { display: flex; flex-wrap: wrap; gap: 16px; justify-content: space-between; align-items: center; font-size: .78rem; color: var(--muted); font-family: var(--f-mono); }
+
+  /* Toast, palette, to-top */
+  .toast { position: fixed; left: 50%; bottom: 26px; transform: translate(-50%, 30px); opacity: 0; z-index: 500; background: var(--ink); color: var(--bg); padding: 12px 20px; border-radius: 14px; font-size: .88rem; display: flex; gap: 14px; align-items: center; pointer-events: none; transition: all .3s; max-width: calc(100vw - 32px); }
+  .toast.on { transform: translate(-50%, 0); opacity: 1; pointer-events: auto; }
+  .toast button { text-decoration: underline; font-weight: 500; }
+  .to-top { position: fixed; right: 20px; bottom: 20px; z-index: 150; opacity: 0; transform: translateY(14px); pointer-events: none; transition: all .3s; background: var(--card-solid); box-shadow: var(--shadow); }
+  .to-top.on { opacity: 1; transform: none; pointer-events: auto; }
+  dialog.palette { border: 1px solid var(--border-strong); border-radius: 22px; padding: 0; width: min(580px, calc(100vw - 28px)); background: var(--card-solid); color: var(--ink); box-shadow: 0 40px 100px -30px rgba(0,0,0,.55); margin-top: 12vh; }
+  dialog.palette::backdrop { background: rgba(10,10,14,.5); backdrop-filter: blur(5px); }
+  .pal-in { display: flex; gap: 12px; align-items: center; padding: 16px 20px; border-bottom: 1px solid var(--border); }
+  .pal-in input { flex: 1; border: 0; background: transparent; font: inherit; font-size: 1.02rem; color: var(--ink); outline: none; }
+  .pal-list { max-height: 50vh; overflow: auto; padding: 8px; }
+  .pal-list li button { width: 100%; text-align: left; display: flex; justify-content: space-between; gap: 12px; padding: 11px 14px; border-radius: 12px; font-size: .92rem; }
+  .pal-list li button small { color: var(--muted); font-family: var(--f-mono); font-size: .72rem; }
+  .pal-list li button[aria-selected="true"], .pal-list li button:hover { background: var(--bg-2); }
+  .pal-foot { padding: 10px 20px; border-top: 1px solid var(--border); font-size: .72rem; color: var(--muted); font-family: var(--f-mono); display: flex; gap: 16px; }
+
+  noscript .ns { position: relative; z-index: 5; padding: 14px 20px; background: var(--tint-amber); text-align: center; font-size: .88rem; }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; }
+    .js .reveal { opacity: 1; transform: none; }
+    .blob { display: none; }
   }
-  .timeline-dot {
-    position: absolute; left: 13px; top: 8px; width: 16px; height: 16px; border-radius: 50%;
-    background: var(--bg); border: 3px solid var(--accent);
+  @media print {
+    .blob, .cursor-ring, .progress, header.nav, .to-top, .toast, body::before, .marquee-wrap, .kbd-btn, .filters, .acc-toolbar, form.msg, .live-grid, #live { display: none !important; }
+    body { background: #fff; color: #000; }
+    .js .reveal { opacity: 1 !important; transform: none !important; }
+    details.acc > * { display: block !important; }
+    section { padding: 24px 0; break-inside: avoid-page; }
+    .card { background: #fff; backdrop-filter: none; border-color: #ccc; }
   }
-
-  /* Skill progress */
-  .skill-bar { height: 4px; background: rgba(0,0,0,0.06); border-radius: 2px; overflow: hidden; }
-  .skill-fill { height: 100%; background: linear-gradient(90deg, var(--accent), var(--accent-2)); border-radius: 2px; transform-origin: left; transform: scaleX(0); transition: transform 1.2s cubic-bezier(.4,0,.2,1); }
-  .skill-fill.in { transform: scaleX(1); }
-
-  /* Nav */
-  nav a { position: relative; }
-  nav a::after {
-    content: ''; position: absolute; bottom: -4px; left: 0; width: 0; height: 2px; background: var(--ink);
-    transition: width 0.3s ease;
-  }
-  nav a:hover::after { width: 100%; }
-
-  /* Section label */
-  .section-label {
-    display: inline-flex; align-items: center; gap: 0.5rem;
-    font-family: 'JetBrains Mono', monospace; font-size: 0.75rem;
-    text-transform: uppercase; letter-spacing: 0.15em; color: var(--ink-soft);
-  }
-  .section-label::before { content: ''; width: 24px; height: 1px; background: var(--ink-soft); }
-
-  /* Hero title gradient */
-  .gradient-text {
-    background: linear-gradient(135deg, #1A1A1A 0%, #FF6B4A 50%, #6C5CE7 100%);
-    -webkit-background-clip: text; background-clip: text; color: transparent;
-    background-size: 200% 200%; animation: shift 8s ease infinite;
-  }
-  @keyframes shift { 0%,100% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } }
-
-  /* Project card hover */
-  .project-card { transition: all 0.4s cubic-bezier(.4,0,.2,1); }
-  .project-card:hover { transform: translateY(-8px); }
-  .project-card:hover .project-arrow { transform: translate(4px, -4px); }
-  .project-arrow { transition: transform 0.4s cubic-bezier(.4,0,.2,1); }
-
-  /* Ticker */
-  .ticker { display: inline-block; padding: 0.25rem 0.75rem; border-radius: 999px; font-size: 0.75rem; }
-
-  /* Scroll indicator */
-  .scroll-indicator { position: fixed; top: 0; left: 0; height: 3px; background: linear-gradient(90deg, var(--accent), var(--accent-2)); z-index: 100; transform-origin: left; }
-
-  /* Status dot */
-  .status-dot { width: 8px; height: 8px; background: #00B894; border-radius: 50%; position: relative; }
-  .status-dot::after { content: ''; position: absolute; inset: -4px; border-radius: 50%; background: #00B894; opacity: 0.3; animation: pulse 2s ease infinite; }
-  @keyframes pulse { 0%,100% { transform: scale(1); opacity: 0.3; } 50% { transform: scale(1.5); opacity: 0; } }
-
-  /* Number counter */
-  .counter { font-variant-numeric: tabular-nums; }
-
-  /* Image placeholder style */
-  .avatar-frame {
-    position: relative; border-radius: 32px; overflow: hidden;
-    background: linear-gradient(135deg, #FFD4C4, #D4C5FF);
-  }
-  .avatar-frame::before {
-    content: ''; position: absolute; inset: 0;
-    background: radial-gradient(circle at 30% 30%, rgba(255,255,255,0.4), transparent 60%);
-  }
-
-  /* Accordion */
-  details summary { list-style: none; cursor: pointer; }
-  details summary::-webkit-details-marker { display: none; }
-  details[open] .acc-icon { transform: rotate(45deg); }
-  .acc-icon { transition: transform 0.3s ease; }
-
-  /* Selection */
-  ::selection { background: var(--accent); color: white; }
-
-  /* Scrollbar */
-  ::-webkit-scrollbar { width: 8px; }
-  ::-webkit-scrollbar-track { background: var(--bg); }
-  ::-webkit-scrollbar-thumb { background: #C9C2B5; border-radius: 4px; }
-  ::-webkit-scrollbar-thumb:hover { background: #A8A092; }
 </style>
 </head>
-<body class="grain">
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<noscript><div class="ns">JavaScript is off, so live data and interactive filters are disabled. Everything else works.</div></noscript>
 
-<!-- Animated blobs -->
-<div class="blob blob-1"></div>
-<div class="blob blob-2"></div>
-<div class="blob blob-3"></div>
+<!-- Icon sprite -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M7 17L17 7M7 7h10v10"/></symbol>
+  <symbol id="i-right" viewBox="0 0 24 24"><path d="M5 12h14M13 5l7 7-7 7"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 5v14M5 12l7 7 7-7"/></symbol>
+  <symbol id="i-up" viewBox="0 0 24 24"><path d="M12 19V5M5 12l7-7 7 7"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></symbol>
+  <symbol id="i-brief" viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></symbol>
+  <symbol id="i-cap" viewBox="0 0 24 24"><path d="M22 10l-10-5-10 5 10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></symbol>
+  <symbol id="i-flask" viewBox="0 0 24 24"><path d="M9 3h6M10 3v6L4.5 19a1.5 1.5 0 0 0 1.3 2.2h12.4a1.5 1.5 0 0 0 1.3-2.2L14 9V3"/><path d="M7.5 15h9"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></symbol>
+  <symbol id="i-dl" viewBox="0 0 24 24"><path d="M12 3v12M6 11l6 6 6-6M4 21h16"/></symbol>
+  <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-3-6.7L21 8M21 3v5h-5"/></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 2l3 7h7l-5.5 4.5L18 21l-6-4-6 4 1.5-7.5L2 9h7z"/></symbol>
+  <symbol id="i-cube" viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></symbol>
+  <symbol id="i-mic" viewBox="0 0 24 24"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2M12 19v4M8 23h8"/></symbol>
+  <symbol id="i-bot" viewBox="0 0 24 24"><rect x="4" y="8" width="16" height="12" rx="3"/><path d="M12 8V4M9 14h.01M15 14h.01M2 14h2M20 14h2"/></symbol>
+  <symbol id="i-db" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></symbol>
+  <symbol id="i-heart" viewBox="0 0 24 24"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21l7.8-7.5 1-1.1a5.5 5.5 0 0 0 0-7.8z"/></symbol>
+  <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></symbol>
+  <symbol id="i-gh" viewBox="0 0 24 24"><path class="f" fill="currentColor" stroke="none" d="M12 .5C5.73.5.5 5.73.5 12c0 5.08 3.29 9.39 7.86 10.91.58.1.79-.25.79-.56v-2c-3.2.7-3.87-1.37-3.87-1.37-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.2 1.77 1.2 1.03 1.77 2.71 1.26 3.37.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11 11 0 0 1 5.79 0c2.21-1.49 3.18-1.18 3.18-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.69 5.39-5.25 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.73 18.27.5 12 .5z"/></symbol>
+  <symbol id="i-in" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M20.45 20.45h-3.55v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.45v6.29zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56v11.45z"/></symbol>
+</svg>
 
-<!-- Custom cursor -->
-<div class="cursor-dot"></div>
-<div class="cursor-ring"></div>
-
-<!-- Scroll progress -->
-<div class="scroll-indicator" id="scrollIndicator"></div>
+<div class="blob blob-1" aria-hidden="true"></div>
+<div class="blob blob-2" aria-hidden="true"></div>
+<div class="blob blob-3" aria-hidden="true"></div>
+<div class="cursor-ring" id="cursorRing" aria-hidden="true"></div>
+<div class="progress" id="progress" aria-hidden="true"></div>
 
 <!-- NAV -->
-<header class="fixed top-0 left-0 right-0 z-50 px-6 md:px-12 py-5 flex items-center justify-between">
-  <a href="#top" class="flex items-center gap-2 magnetic" data-magnetic>
-    <div class="w-9 h-9 rounded-xl bg-[#1A1A1A] text-white flex items-center justify-center font-bold display">O</div>
-    <span class="display font-semibold hidden sm:block">Omkar Khurd</span>
-  </a>
-  <nav class="hidden md:flex items-center gap-8 text-sm">
-    <a href="#about" class="magnetic" data-magnetic>About</a>
-    <a href="#experience" class="magnetic" data-magnetic>Experience</a>
-    <a href="#skills" class="magnetic" data-magnetic>Skills</a>
-    <a href="#projects" class="magnetic" data-magnetic>Projects</a>
-    <a href="#research" class="magnetic" data-magnetic>Research</a>
-    <a href="#contact" class="magnetic" data-magnetic>Contact</a>
-  </nav>
-  <a href="#contact" class="magnetic hidden md:inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#1A1A1A] text-white text-sm" data-magnetic>
-    Let's talk
-    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
-  </a>
-</header>
-
-<!-- HERO -->
-<section id="top" class="relative min-h-screen pt-32 pb-20 px-6 md:px-12 flex flex-col justify-center">
-  <div class="relative z-10 max-w-7xl mx-auto w-full">
-    <div class="flex items-center gap-3 mb-8 reveal">
-      <div class="status-dot"></div>
-      <span class="mono text-xs text-[var(--ink-soft)]">Available for AI Engineer roles · Hyderabad, IN</span>
-    </div>
-
-    <h1 class="display text-[14vw] md:text-[9vw] leading-[0.9] font-bold mb-8 reveal">
-      AI<br/>
-      <span class="gradient-text">Engineer</span>
-      <span class="inline-block align-top mt-4 md:mt-8 text-[3vw] md:text-[1.5vw] text-[var(--ink-soft)] font-normal italic">/ building intelligent systems</span>
-    </h1>
-
-    <div class="grid md:grid-cols-12 gap-6 mt-12">
-      <div class="md:col-span-5 reveal">
-        <p class="text-lg md:text-xl text-[var(--ink-soft)] leading-relaxed">
-          I design and ship <span class="text-[var(--ink)] font-medium">production-grade AI systems</span> — from fine-tuned LLMs and RAG pipelines to multi-agent orchestration. 3+ years turning research into real products.
-        </p>
-      </div>
-      <div class="md:col-span-4 md:col-start-8 flex flex-col gap-3 reveal">
-        <a href="mailto:omkarkhurd7620@gmail.com" class="glass px-5 py-4 flex items-center justify-between group magnetic" data-magnetic>
-          <span class="mono text-sm">omkarkhurd7620@gmail.com</span>
-          <svg class="project-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M7 7h10v10"/></svg>
-        </a>
-        <div class="flex gap-3">
-          <a href="https://in.linkedin.com/in/omkar-khurd-98a631166" target="_blank" class="glass px-5 py-3 flex-1 flex items-center justify-center gap-2 text-sm magnetic" data-magnetic>
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.45v6.29zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56v11.45z"/></svg>
-            LinkedIn
-          </a>
-          <a href="https://github.com/Omkar-74430" target="_blank" class="glass px-5 py-3 flex-1 flex items-center justify-center gap-2 text-sm magnetic" data-magnetic>
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.73.5.5 5.73.5 12c0 5.08 3.29 9.39 7.86 10.91.58.1.79-.25.79-.56v-2c-3.2.7-3.87-1.37-3.87-1.37-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.2 1.77 1.2 1.03 1.77 2.71 1.26 3.37.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11 11 0 0 1 5.79 0c2.21-1.49 3.18-1.18 3.18-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.69 5.39-5.25 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.73 18.27.5 12 .5z"/></svg>
-            GitHub
-          </a>
-        </div>
-      </div>
-    </div>
-
-    <!-- Stats strip -->
-    <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mt-20 reveal">
-      <div class="glass px-6 py-5">
-        <div class="display text-4xl font-bold counter" data-count="3">0</div>
-        <div class="mono text-xs text-[var(--ink-soft)] mt-1">YEARS EXPERIENCE</div>
-      </div>
-      <div class="glass px-6 py-5">
-        <div class="display text-4xl font-bold counter" data-count="83" data-suffix="%">0</div>
-        <div class="mono text-xs text-[var(--ink-soft)] mt-1">ACCURACY BOOST</div>
-      </div>
-      <div class="glass px-6 py-5">
-        <div class="display text-4xl font-bold counter" data-count="15" data-suffix="K">0</div>
-        <div class="mono text-xs text-[var(--ink-soft)] mt-1">GOLDEN DATASET</div>
-      </div>
-      <div class="glass px-6 py-5">
-        <div class="display text-4xl font-bold counter" data-count="47" data-suffix="M">0</div>
-        <div class="mono text-xs text-[var(--ink-soft)] mt-1">PARAM MODEL</div>
-      </div>
+<header class="nav" id="nav">
+  <div class="wrap nav-in">
+    <a href="#top" class="brand" aria-label="Omkar Khurd — back to top">
+      <span class="brand-mark">O</span><span class="name">Omkar Khurd</span>
+    </a>
+    <nav class="links" id="navLinks" aria-label="Primary">
+      <a href="#about">About</a>
+      <a href="#experience">Experience</a>
+      <a href="#skills">Skills</a>
+      <a href="#projects">Projects</a>
+      <a href="#research">Research</a>
+      <a href="#live">Live</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <div class="nav-tools">
+      <button class="kbd-btn" id="palBtn" aria-label="Open command menu" aria-haspopup="dialog">
+        <svg class="i"><use href="#i-search"/></svg><span class="txt">Jump to…</span><kbd>Ctrl K</kbd>
+      </button>
+      <button class="icon-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks">
+        <svg class="i"><use href="#i-menu"/></svg>
+      </button>
     </div>
   </div>
+</header>
 
-  <!-- Scroll hint -->
-  <div class="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 text-xs mono text-[var(--ink-soft)]">
-    <span>SCROLL</span>
-    <div class="w-px h-10 bg-gradient-to-b from-[var(--ink-soft)] to-transparent"></div>
+<main id="main">
+
+<!-- HERO -->
+<section id="top">
+  <div class="wrap">
+    <div class="hero-grid">
+      <div>
+        <div class="status reveal"><span class="dot"></span><span class="mono">Open to AI Engineer roles · Hyderabad, IN · relocation OK</span></div>
+        <p class="hello reveal" style="--d:.05s">Hi, I'm Omkar Khurd —</p>
+        <h1 class="hero-title reveal" style="--d:.1s">AI<br /><span class="grad">Engineer</span></h1>
+        <p class="typed-line reveal" style="--d:.2s" aria-label="I build agentic systems, fine-tuned LLMs, RAG pipelines and efficient model research">
+          <span aria-hidden="true">I build <b id="typed"></b><span class="caret"></span></span>
+        </p>
+        <p class="hero-lead reveal" style="--d:.3s">
+          I own the <strong>full GenAI lifecycle</strong> at BostonLogix — data curation, fine-tuning, evaluation, guardrails, deployment, observability and cost — for <strong>SpecSafe</strong>, a food-compliance product used by <strong>5,000+ people</strong>. After hours I run research at <strong>GenIntAI Lab</strong> on memory, quantization and compression.
+        </p>
+        <div class="cta reveal" style="--d:.4s">
+          <a class="btn btn-primary" href="Omkar_Khurd_AI_Engineer_Resume.pdf" download data-magnetic><svg class="i"><use href="#i-dl"/></svg>Download resume</a>
+          <a class="btn btn-ghost" href="#contact" data-magnetic>Let's talk<svg class="i"><use href="#i-right"/></svg></a>
+          <a class="btn btn-ghost" href="#projects" data-magnetic>See the work</a>
+        </div>
+        <div class="socials reveal" style="--d:.5s">
+          <a class="icon-btn" href="https://github.com/Omkar-74430" target="_blank" rel="noopener" aria-label="GitHub"><svg class="i fill"><use href="#i-gh"/></svg></a>
+          <a class="icon-btn" href="https://www.linkedin.com/in/omkar-khurd-98a631166/" target="_blank" rel="noopener" aria-label="LinkedIn"><svg class="i fill"><use href="#i-in"/></svg></a>
+          <a class="icon-btn" href="https://huggingface.co/Om-7387" target="_blank" rel="noopener" aria-label="Hugging Face">🤗</a>
+          <a class="icon-btn" href="mailto:omkarkhurd7620@gmail.com" aria-label="Email"><svg class="i"><use href="#i-mail"/></svg></a>
+        </div>
+      </div>
+
+      <aside class="card live-card reveal" style="--d:.25s" data-state="loading" id="heroLive" aria-label="Live status">
+        <div class="live-head">
+          <span class="mono" style="font-size:.74rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)">Live status</span>
+          <span class="badge" data-badge>Loading</span>
+        </div>
+        <div class="big-clock" id="clock" aria-label="Current time in Hyderabad">--:--:--</div>
+        <div class="mono" style="font-size:.74rem;color:var(--muted);margin-top:6px" id="tzDelta">Hyderabad · IST (UTC+5:30)</div>
+        <div class="live-rows" style="margin-top:14px">
+          <div class="live-row"><span class="k">GitHub</span><span class="v" id="hGh">—</span></div>
+          <div class="live-row"><span class="k">Last push</span><span class="v" id="hPush">—</span></div>
+          <div class="live-row"><span class="k">Hugging Face</span><span class="v" id="hHf">—</span></div>
+          <div class="live-row"><span class="k">At BostonLogix</span><span class="v" id="hTenure">—</span></div>
+        </div>
+        <a href="#live" class="mono" style="display:inline-flex;gap:8px;align-items:center;margin-top:14px;font-size:.78rem;color:var(--accent-ink)">Open live dashboard <svg class="i"><use href="#i-down"/></svg></a>
+      </aside>
+    </div>
+
+    <div class="stats">
+      <div class="card stat reveal" style="--d:.0s"><div class="num"><span class="counter" data-count="5000" data-suffix="+">0</span></div><div class="cap">End users on the SpecSafe domain LLM</div></div>
+      <div class="card stat reveal" style="--d:.08s"><div class="num"><span class="counter" data-count="10.92" data-decimals="2" data-suffix="B+">0</span></div><div class="cap">Tokens processed<br />Aug 2025 – Oct 2026</div></div>
+      <div class="card stat reveal" style="--d:.16s"><div class="num"><span class="counter" data-count="10" data-suffix="K+">0</span></div><div class="cap">Requests per workday</div></div>
+      <div class="card stat reveal" style="--d:.24s"><div class="num"><span class="counter" data-count="85" data-suffix="%">0</span></div><div class="cap">Text-to-MongoDB query correctness</div></div>
+    </div>
   </div>
 </section>
 
 <!-- MARQUEE -->
-<section class="relative z-10 py-8 border-y border-[var(--border)] overflow-hidden">
-  <div class="marquee">
-    <div class="marquee-track">
-      <span class="display text-3xl md:text-5xl font-bold whitespace-nowrap">LLM Fine-Tuning ✦</span>
-      <span class="display text-3xl md:text-5xl font-bold whitespace-nowrap text-[var(--accent)]">RAG Systems ✦</span>
-      <span class="display text-3xl md:text-5xl font-bold whitespace-nowrap">Multi-Agent AI ✦</span>
-      <span class="display text-3xl md:text-5xl font-bold whitespace-nowrap text-[var(--accent-2)]">Vector Search ✦</span>
-      <span class="display text-3xl md:text-5xl font-bold whitespace-nowrap">Transformers ✦</span>
-      <span class="display text-3xl md:text-5xl font-bold whitespace-nowrap text-[var(--accent-3)]">Graph Retrieval ✦</span>
-      <span class="display text-3xl md:text-5xl font-bold whitespace-nowrap">LLM Fine-Tuning ✦</span>
-      <span class="display text-3xl md:text-5xl font-bold whitespace-nowrap text-[var(--accent)]">RAG Systems ✦</span>
-      <span class="display text-3xl md:text-5xl font-bold whitespace-nowrap">Multi-Agent AI ✦</span>
-      <span class="display text-3xl md:text-5xl font-bold whitespace-nowrap text-[var(--accent-2)]">Vector Search ✦</span>
-    </div>
-  </div>
-</section>
+<div class="marquee-wrap" aria-hidden="true">
+  <div class="marquee-track" id="marquee"></div>
+</div>
 
 <!-- ABOUT -->
-<section id="about" class="relative z-10 py-28 px-6 md:px-12">
-  <div class="max-w-7xl mx-auto">
-    <div class="section-label mb-6 reveal">01 — About</div>
-    <div class="grid md:grid-cols-12 gap-8">
-      <div class="md:col-span-7 reveal">
-        <h2 class="display text-5xl md:text-7xl font-bold leading-[0.95] mb-8">
-          Building AI that <em class="text-[var(--accent)] not-italic">thinks</em>,<br/>
-          retrieves, and <em class="text-[var(--accent-2)] not-italic">acts</em>.
-        </h2>
-        <p class="text-lg text-[var(--ink-soft)] leading-relaxed mb-6">
-          I'm an AI Engineer at <span class="text-[var(--ink)] font-medium">BostonLogix</span>, with 3+ years building production LLM applications, RAG pipelines, model fine-tuning workflows, and multi-agent automation systems — from fine-tuning open-weight models on domain-specific data to orchestrating multi-agent workflows that automate real business processes.
-        </p>
-        <p class="text-lg text-[var(--ink-soft)] leading-relaxed">
-          I've delivered enterprise compliance-validation and query-generation systems processing <span class="text-[var(--ink)] font-medium">10K+ records</span> with sub-5-second inference latency, owning each system end-to-end: data pipeline, model integration, retrieval architecture, and evaluation. I care about latency, citations, refusal recall, and the boring-but-critical details that make AI systems trustworthy at scale.
-        </p>
+<section id="about">
+  <div class="wrap">
+    <div class="label reveal">01 — About</div>
+    <div class="about-grid">
+      <div class="about-copy">
+        <h2 class="title reveal">Building AI that <em class="c-accent">thinks</em>, <em class="c-violet">retrieves</em> and <em class="c-mint">acts</em>.</h2>
+        <p class="reveal">I'm an <strong>AI/ML software engineer with around three years</strong> of experience designing and shipping production LLM systems: agentic AI on <strong>AWS Strands Agents, Amazon Bedrock AgentCore and MCP</strong>, RAG pipelines, and LoRA/SFT fine-tuning deployed on Amazon Bedrock.</p>
+        <p class="reveal">At <strong>BostonLogix</strong> — the SaaS company behind Oak Barrel Software — I own the AI layer of <strong>SpecSafe</strong>, its food-compliance product: a fine-tuned domain LLM that turns questions into MongoDB queries, and an agentic assistant that maps plain-language requests to real platform actions.</p>
+        <p class="reveal">Outside work I founded <strong>GenIntAI Lab</strong>, where I research architectures that do more with less: log-time tree memory, ternary language models, post-training weight compression and compressed embeddings. I care about latency, citations, refusal recall and the boring-but-critical details that make AI trustworthy at scale.</p>
       </div>
-      <div class="md:col-span-5 reveal">
-        <div class="glass p-6 sticky top-28">
-          <div class="flex items-center gap-3 mb-5">
-            <div class="w-12 h-12 rounded-full bg-gradient-to-br from-[#FFD4C4] to-[#D4C5FF] flex items-center justify-center display font-bold text-lg">OK</div>
-            <div>
-              <div class="font-semibold">Omkar Sunil Khurd</div>
-              <div class="mono text-xs text-[var(--ink-soft)]">AI Engineer</div>
-            </div>
-          </div>
-          <div class="space-y-3 text-sm">
-            <div class="flex items-center gap-3 pb-3 border-b border-[var(--border)]">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
-              <span>Hyderabad, Telangana</span>
-            </div>
-            <div class="flex items-center gap-3 pb-3 border-b border-[var(--border)]">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
-              <span>BostonLogix LLP</span>
-            </div>
-            <div class="flex items-center gap-3 pb-3 border-b border-[var(--border)]">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
-              <span>PG Diploma — C-DAC</span>
-            </div>
-            <div class="flex items-center gap-3">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l3 7h7l-5.5 4.5L18 21l-6-4-6 4 1.5-7.5L2 9h7z"/></svg>
-              <span>Open-source contributor</span>
-            </div>
-          </div>
-          <a href="#contact" class="mt-6 w-full inline-flex items-center justify-center gap-2 py-3 rounded-full bg-[#1A1A1A] text-white text-sm magnetic" data-magnetic>
-            Download Resume
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
-          </a>
+
+      <aside class="card profile reveal" style="--d:.1s">
+        <div style="display:flex;gap:14px;align-items:center">
+          <div class="avatar">OK</div>
+          <div><div style="font-weight:600">Omkar Sunil Khurd</div><div class="mono" style="font-size:.74rem;color:var(--muted)">AI Engineer · Founder, GenIntAI Lab</div></div>
         </div>
+        <ul class="facts">
+          <li><svg class="i"><use href="#i-pin"/></svg><span>Hyderabad, India — open to relocation</span></li>
+          <li><svg class="i"><use href="#i-brief"/></svg><span>AI/ML Software Engineer, BostonLogix LLP</span></li>
+          <li><svg class="i"><use href="#i-flask"/></svg><span>Founder, <a class="c-accent" href="https://genintai.in" target="_blank" rel="noopener">GenIntAI Lab</a></span></li>
+          <li><svg class="i"><use href="#i-cap"/></svg><span>PG Diploma, C-DAC · B.Tech Electrical</span></li>
+        </ul>
+        <div class="mono" style="font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)">Now building</div>
+        <ul class="now-list">
+          <li><span><b>SpecSafe AI Assistant</b> — moving the engine onto AWS Strands Agents + AgentCore</span></li>
+          <li><span><b>Tree-memory model</b> — byte-level, ternary, trained from scratch</span></li>
+          <li><span><b>GenIntAI Gateway</b> — multi-provider LLM API platform</span></li>
+          <li><span><b>Live AI video-call characters</b> — expression, motion and voice from an LLM stream</span></li>
+          <li><span><b>Small CPU-friendly English + Hindi voice model</b></span></li>
+        </ul>
+        <a class="btn btn-primary" style="width:100%;justify-content:center;margin-top:22px" href="Omkar_Khurd_AI_Engineer_Resume.pdf" download><svg class="i"><use href="#i-dl"/></svg>Download resume</a>
+      </aside>
+    </div>
+
+    <div class="lifecycle reveal">
+      <div class="label" style="margin-bottom:6px">The lifecycle I own, end to end</div>
+      <div class="lc-steps" id="lcSteps">
+        <button class="lc-step" type="button"><b>Data</b><span>Curating a 15K-example domain dataset</span></button>
+        <button class="lc-step" type="button"><b>Fine-tuning</b><span>LoRA SFT on Qwen2.5-Coder-14B, FP16</span></button>
+        <button class="lc-step" type="button"><b>Evaluation</b><span>Benchmarks, LLM-as-a-Judge, RAGAS</span></button>
+        <button class="lc-step" type="button"><b>Guardrails</b><span>Bedrock Guardrails, injection defence, PII</span></button>
+        <button class="lc-step" type="button"><b>Deployment</b><span>Custom Model Import, AgentCore Runtime</span></button>
+        <button class="lc-step" type="button"><b>Observability</b><span>Tracing, logging, regression alerts</span></button>
+        <button class="lc-step" type="button"><b>Latency &amp; cost</b><span>Tuning models, retrieval and tokens</span></button>
       </div>
     </div>
   </div>
 </section>
 
 <!-- EXPERIENCE -->
-<section id="experience" class="relative z-10 py-28 px-6 md:px-12">
-  <div class="max-w-7xl mx-auto">
-    <div class="section-label mb-6 reveal">02 — Experience</div>
-    <h2 class="display text-5xl md:text-7xl font-bold leading-[0.95] mb-16 reveal">
-      Where I've <span class="italic text-[var(--accent-2)]">shipped</span>.
-    </h2>
+<section id="experience">
+  <div class="wrap">
+    <div class="label reveal">02 — Experience</div>
+    <div class="sec-head">
+      <h2 class="title reveal">Where I've <em class="c-violet">shipped</em>.</h2>
+    </div>
 
-    <div class="relative pl-12 md:pl-16">
-      <div class="timeline-line"></div>
-
-      <!-- Job 1 -->
-      <div class="relative mb-16 reveal">
-        <div class="timeline-dot" style="border-color: var(--accent);"></div>
-        <div class="glass p-8">
-          <div class="flex flex-wrap items-start justify-between gap-4 mb-6">
-            <div>
-              <div class="mono text-xs text-[var(--ink-soft)] mb-1">APR 2024 — PRESENT</div>
-              <h3 class="display text-3xl font-bold">AI Engineer</h3>
-              <div class="text-[var(--ink-soft)]">BostonLogix LLP · Hyderabad</div>
-            </div>
-            <div class="flex gap-2 flex-wrap">
-              <span class="ticker bg-[#FFD4C4] text-[#1A1A1A]">LLM</span>
-              <span class="ticker bg-[#D4C5FF] text-[#1A1A1A]">RAG</span>
-              <span class="ticker bg-[#C4F0E0] text-[#1A1A1A]">Agents</span>
-            </div>
+    <div class="timeline">
+      <article class="card job reveal">
+        <span class="t-dot" aria-hidden="true"></span>
+        <div class="job-head">
+          <div>
+            <div class="mono tenure">APR 2024 — PRESENT · <b id="tenure2">—</b></div>
+            <h3 style="margin-top:8px">AI/ML Software Engineer</h3>
+            <div class="co">BostonLogix LLP · Hyderabad, India</div>
           </div>
-
-          <div class="space-y-4">
-            <details class="group" open>
-              <summary class="flex items-start gap-3 py-2">
-                <div class="acc-icon mt-1 w-5 h-5 rounded-full bg-[var(--accent)] text-white flex items-center justify-center text-sm flex-shrink-0">+</div>
-                <div class="flex-1">
-                  <div class="font-semibold mb-1">On-prem LLM Domain Query System</div>
-                  <p class="text-sm text-[var(--ink-soft)]">Fine-tuned Qwen3-8B with QLoRA on 15K golden dataset. Deployed with vLLM — 85% correctness, 95% citation accuracy, 2s p95 latency.</p>
-                </div>
-              </summary>
-            </details>
-            <details class="group">
-              <summary class="flex items-start gap-3 py-2">
-                <div class="acc-icon mt-1 w-5 h-5 rounded-full bg-[var(--accent-2)] text-white flex items-center justify-center text-sm flex-shrink-0">+</div>
-                <div class="flex-1">
-                  <div class="font-semibold mb-1">SpecSafe Compliance & Food Anomaly Engine</div>
-                  <p class="text-sm text-[var(--ink-soft)]">LLM-powered FDA/EU regulatory validation across 10K product records. Advanced RAG with MongoDB Atlas Vector Search + AWS Bedrock. 93% correctness, 98% citation accuracy.</p>
-                </div>
-              </summary>
-            </details>
-            <details class="group">
-              <summary class="flex items-start gap-3 py-2">
-                <div class="acc-icon mt-1 w-5 h-5 rounded-full bg-[var(--accent-3)] text-white flex items-center justify-center text-sm flex-shrink-0">+</div>
-                <div class="flex-1">
-                  <div class="font-semibold mb-1">Hybrid Object Recommendation System</div>
-                  <p class="text-sm text-[var(--ink-soft)]">Combined ML ranking with vector similarity search — 93% increase in recommendation relevance.</p>
-                </div>
-              </summary>
-            </details>
-            <details class="group">
-              <summary class="flex items-start gap-3 py-2">
-                <div class="acc-icon mt-1 w-5 h-5 rounded-full bg-[#FFB84D] text-white flex items-center justify-center text-sm flex-shrink-0">+</div>
-                <div class="flex-1">
-                  <div class="font-semibold mb-1">Multi-agent Template Generation (n8n)</div>
-                  <p class="text-sm text-[var(--ink-soft)]">Converted user requirements + Excel refs into structured UI templates. Human-in-the-loop approval — 90% reduction in template creation time.</p>
-                </div>
-              </summary>
-            </details>
-            <details class="group">
-              <summary class="flex items-start gap-3 py-2">
-                <div class="acc-icon mt-1 w-5 h-5 rounded-full bg-[#FF6B9D] text-white flex items-center justify-center text-sm flex-shrink-0">+</div>
-                <div class="flex-1">
-                  <div class="font-semibold mb-1">SpecSafe AI Assistant — Multi-Agent System</div>
-                  <p class="text-sm text-[var(--ink-soft)]">NL → executable tasks via tool calling and MCP integration, with hybrid retrieval and re-ranking. 30% retrieval precision improvement, 40% cut in manual configuration effort.</p>
-                </div>
-              </summary>
-            </details>
-          </div>
+          <div class="tag-row"><span class="pill solid" style="background:var(--tint-coral)">LLM fine-tuning</span><span class="pill solid" style="background:var(--tint-violet)">Agentic AI</span><span class="pill solid" style="background:var(--tint-mint)">RAG</span></div>
         </div>
-      </div>
+        <p class="desc">SaaS company behind <strong>Oak Barrel Software</strong> (process PLM, regulatory documentation, supplier compliance). I own the AI layer of <strong>SpecSafe</strong>, its food-compliance product, and mentor junior engineers through design and code reviews.</p>
 
-      <!-- Job 2 -->
-      <div class="relative reveal">
-        <div class="timeline-dot" style="border-color: var(--accent-2);"></div>
-        <div class="glass p-8">
-          <div class="flex flex-wrap items-start justify-between gap-4 mb-4">
-            <div>
-              <div class="mono text-xs text-[var(--ink-soft)] mb-1">SEP 2022 — JUL 2023</div>
-              <h3 class="display text-3xl font-bold">Data Science &amp; ML Trainee</h3>
-              <div class="text-[var(--ink-soft)]">Internshala Pvt. Ltd. · Delhi (Remote)</div>
-            </div>
-            <div class="flex gap-2 flex-wrap">
-              <span class="ticker bg-[#D4C5FF] text-[#1A1A1A]">ML</span>
-              <span class="ticker bg-[#C4F0E0] text-[#1A1A1A]">Python</span>
-            </div>
-          </div>
-          <p class="text-[var(--ink-soft)] mb-3">Built and evaluated supervised & unsupervised models — Linear/Logistic Regression, Decision Trees, K-Means Clustering — on real-world business datasets, using cross-validation to select the best-performing approach for each use case.</p>
-          <div class="space-y-2 text-sm text-[var(--ink-soft)]">
-            <div><span class="font-semibold text-[var(--ink)]">Customer Segmentation & Business Analytics —</span> RFM feature engineering and K-Means clustering to identify actionable customer groups, with automated preprocessing and cluster evaluation pipelines. <span class="mono text-xs">Python, Pandas, Scikit-learn, NumPy, Matplotlib</span></div>
-            <div><span class="font-semibold text-[var(--ink)]">End-to-End Object Detection —</span> Deep learning system to detect and localize objects in images, covering dataset preprocessing, model training, evaluation, and real-time inference integration. <span class="mono text-xs">Python, PyTorch, YOLO, OpenCV, NumPy</span></div>
-          </div>
+        <div class="acc-toolbar">
+          <span class="mono" style="font-size:.74rem;color:var(--muted)">3 workstreams</span>
+          <button class="btn btn-ghost btn-sm" id="expandAll" type="button" aria-pressed="false">Expand all</button>
         </div>
-      </div>
+
+        <details class="acc" open>
+          <summary><span class="acc-icon" style="background:var(--accent)">+</span><span><span class="acc-title">SpecSafe Domain LLM (fine-tuned)</span><span class="acc-sub" style="display:block">Text-to-MongoDB query generation and product Q&amp;A, served serverlessly</span></span></summary>
+          <div class="acc-body">
+            <ul>
+              <li><strong>Fine-tuned Qwen2.5-Coder-14B</strong> with PEFT (LoRA) SFT in FP16 on a <strong>15K-example</strong> domain dataset for text-to-MongoDB query generation (read/write) and product Q&amp;A.</li>
+              <li>Reached <strong>85% query correctness</strong> on evaluation benchmarks.</li>
+              <li>Deployed the weights through <strong>Amazon Bedrock Custom Model Import</strong> for serverless, on-demand inference.</li>
+            </ul>
+            <div class="metrics">
+              <div class="metric"><b>5,000+</b><span>end users</span></div>
+              <div class="metric"><b>10K+</b><span>requests / workday</span></div>
+              <div class="metric"><b>10.92B+</b><span>tokens · Aug 25 – Oct 26</span></div>
+              <div class="metric"><b>85%</b><span>query correctness</span></div>
+            </div>
+            <div class="tag-row" style="margin-top:12px"><span class="code-tag">Qwen2.5-Coder-14B</span><span class="code-tag">LoRA / PEFT</span><span class="code-tag">SFT</span><span class="code-tag">Bedrock Custom Model Import</span><span class="code-tag">MongoDB / MQL</span></div>
+          </div>
+        </details>
+
+        <details class="acc">
+          <summary><span class="acc-icon" style="background:var(--accent-2)">+</span><span><span class="acc-title">SpecSafe AI Assistant (agentic AI)</span><span class="acc-sub" style="display:block">One conversational interface for every SpecSafe AI feature</span></span></summary>
+          <div class="acc-body">
+            <ul>
+              <li>Leading an agentic system that maps <strong>natural-language requests to platform actions</strong> through LLM tool calling.</li>
+              <li>Built the agents on the <strong>AWS Strands Agents SDK</strong> and deployed them on <strong>Amazon Bedrock AgentCore Runtime</strong> for serverless, scalable hosting.</li>
+              <li>Implemented stateful memory with <strong>AgentCore Memory</strong> — short-term for in-session context, long-term for user context across sessions.</li>
+              <li>Integrated SpecSafe tools and <strong>MCP servers</strong> to give agents controlled read and action access to platform APIs and data.</li>
+              <li>Built <strong>agentic RAG</strong> over product knowledge and regulations on MongoDB Atlas Vector Search with hybrid retrieval and re-ranking — <strong>+30% retrieval precision</strong>.</li>
+            </ul>
+            <div class="flow" role="img" aria-label="Architecture: user request flows to a Strands agent on AgentCore Runtime, which calls tools and MCP servers to reach platform APIs and data">
+              <div class="node">User request<small>natural language</small></div><span class="arr">→</span>
+              <div class="node hot">Strands agent<small>hosted on AgentCore Runtime</small></div><span class="arr">→</span>
+              <div class="node">Tools + MCP servers<small>controlled read / action access</small></div><span class="arr">→</span>
+              <div class="node">Platform APIs &amp; data<small>MongoDB-backed SaaS</small></div>
+            </div>
+            <div class="sats">
+              <div class="sat"><b>AgentCore Memory</b><span>Short-term session context + long-term user context</span></div>
+              <div class="sat"><b>Agentic RAG</b><span>Atlas Vector Search · hybrid · re-rank · +30% precision</span></div>
+              <div class="sat"><b>Observability</b><span>AgentCore tracing, logging and monitoring</span></div>
+            </div>
+          </div>
+        </details>
+
+        <details class="acc">
+          <summary><span class="acc-icon" style="background:var(--accent-3)">+</span><span><span class="acc-title">Other AI work</span><span class="acc-sub" style="display:block">Multi-agent templates, hybrid recommender, production observability</span></span></summary>
+          <div class="acc-body">
+            <ul>
+              <li>Led design of a <strong>multi-agent template generator</strong> (LangGraph + FastAPI) that turns client requirements and spreadsheets into structured UI templates with human-in-the-loop approval — cutting creation time by about <strong>90%</strong>.</li>
+              <li>Built a <strong>hybrid recommender</strong> combining an ML ranking model with vector similarity search for object matching, improving match relevance and reducing false positives.</li>
+              <li>Implemented <strong>LLM observability</strong> (AgentCore tracing, logging, monitoring) to catch wrong answers, latency regressions and retrieval misses in production.</li>
+              <li><strong>Mentor junior engineers</strong> through design and code reviews.</li>
+            </ul>
+          </div>
+        </details>
+      </article>
     </div>
   </div>
 </section>
 
-<!-- SKILLS BENTO -->
-<section id="skills" class="relative z-10 py-28 px-6 md:px-12">
-  <div class="max-w-7xl mx-auto">
-    <div class="section-label mb-6 reveal">03 — Skills</div>
-    <h2 class="display text-5xl md:text-7xl font-bold leading-[0.95] mb-16 reveal">
-      The <span class="italic text-[var(--accent-3)]">toolkit</span>.
-    </h2>
+<!-- SKILLS -->
+<section id="skills">
+  <div class="wrap">
+    <div class="label reveal">03 — Skills</div>
+    <div class="sec-head">
+      <h2 class="title reveal">The <em class="c-mint">toolkit</em>.</h2>
+      <p class="lede reveal"><strong style="color:var(--ink);font-weight:500">Tip:</strong> click any skill to light up the projects that use it.</p>
+    </div>
 
-    <div class="bento">
-      <!-- Large card: GenAI -->
-      <div class="glass p-7 md:col-span-4 reveal" style="background: linear-gradient(135deg, #FFD4C4 0%, #FFB8A0 100%);">
-        <div class="mono text-xs mb-3 text-[var(--ink-soft)]">GENAI & LLM ENGINEERING</div>
-        <h3 class="display text-2xl font-bold mb-5">The core craft</h3>
-        <div class="flex flex-wrap gap-2">
-          <span class="tag px-3 py-1.5 rounded-full bg-white/60 text-sm">Prompt Engineering</span>
-          <span class="tag px-3 py-1.5 rounded-full bg-white/60 text-sm">RAG</span>
-          <span class="tag px-3 py-1.5 rounded-full bg-white/60 text-sm">Pre-Training</span>
-          <span class="tag px-3 py-1.5 rounded-full bg-white/60 text-sm">LoRA / QLoRA</span>
-          <span class="tag px-3 py-1.5 rounded-full bg-white/60 text-sm">PEFT</span>
-          <span class="tag px-3 py-1.5 rounded-full bg-white/60 text-sm">Hugging Face</span>
-          <span class="tag px-3 py-1.5 rounded-full bg-white/60 text-sm">Function Calling</span>
-          <span class="tag px-3 py-1.5 rounded-full bg-white/60 text-sm">LLM Evaluation</span>
-          <span class="tag px-3 py-1.5 rounded-full bg-white/60 text-sm">vLLM</span>
-          <span class="tag px-3 py-1.5 rounded-full bg-white/60 text-sm">Structured Outputs</span>
+    <div class="bento" id="skillBento">
+      <div class="card tint-violet span-4 reveal">
+        <div class="cap">Agentic AI</div><h3>Agents that act</h3>
+        <div class="tag-row">
+          <button class="tag" type="button">AWS Strands Agents</button><button class="tag" type="button">Amazon Bedrock AgentCore</button><button class="tag" type="button">MCP</button><button class="tag" type="button">Tool calling</button><button class="tag" type="button">Agent memory</button><button class="tag" type="button">Agent Harness</button><button class="tag" type="button">LangGraph</button><button class="tag" type="button">LangChain</button><button class="tag" type="button">LlamaIndex</button><button class="tag" type="button">Multi-agent orchestration</button><button class="tag" type="button">Human-in-the-loop</button><button class="tag" type="button">Copilot Studio</button>
+        </div>
+      </div>
+      <div class="card tint-coral span-2 reveal" style="--d:.06s">
+        <div class="cap">Languages</div><h3>Fluent in</h3>
+        <div class="tag-row"><button class="tag" type="button">Python</button><button class="tag" type="button">MQL</button></div>
+        <p class="skill-hint" style="margin-top:18px">MQL = MongoDB Query Language</p>
+      </div>
+
+      <div class="card tint-coral span-3 reveal">
+        <div class="cap">LLMs &amp; fine-tuning</div><h3>The core craft</h3>
+        <div class="tag-row">
+          <button class="tag" type="button">Amazon Bedrock</button><button class="tag" type="button">Custom Model Import</button><button class="tag" type="button">Bedrock Knowledge Bases</button><button class="tag" type="button">Claude API</button><button class="tag" type="button">Amazon Nova</button><button class="tag" type="button">Hugging Face Transformers</button><button class="tag" type="button">LoRA</button><button class="tag" type="button">QLoRA</button><button class="tag" type="button">PEFT</button><button class="tag" type="button">SFT</button><button class="tag" type="button">RLHF</button><button class="tag" type="button">Quantization</button><button class="tag" type="button">vLLM</button><button class="tag" type="button">Prompt engineering</button>
+        </div>
+      </div>
+      <div class="card tint-mint span-3 reveal" style="--d:.06s">
+        <div class="cap">RAG &amp; retrieval</div><h3>Search &amp; memory</h3>
+        <div class="tag-row">
+          <button class="tag" type="button">Embeddings</button><button class="tag" type="button">Chunking</button><button class="tag" type="button">Hybrid search</button><button class="tag" type="button">Re-ranking</button><button class="tag" type="button">Agentic RAG</button><button class="tag" type="button">MongoDB Atlas Vector Search</button><button class="tag" type="button">Qdrant</button><button class="tag" type="button">FAISS</button><button class="tag" type="button">Neo4j</button><button class="tag" type="button">OCR</button>
         </div>
       </div>
 
-      <!-- Agents -->
-      <div class="glass p-7 md:col-span-2 reveal" style="background: linear-gradient(135deg, #D4C5FF 0%, #B8A8F0 100%);">
-        <div class="mono text-xs mb-3 text-[var(--ink-soft)]">AI AGENTS</div>
-        <h3 class="display text-xl font-bold mb-4">Orchestration</h3>
-        <div class="flex flex-wrap gap-2">
-          <span class="tag px-3 py-1.5 rounded-full bg-white/60 text-xs">LangChain</span>
-          <span class="tag px-3 py-1.5 rounded-full bg-white/60 text-xs">LlamaIndex</span>
-          <span class="tag px-3 py-1.5 rounded-full bg-white/60 text-xs">n8n</span>
-          <span class="tag px-3 py-1.5 rounded-full bg-white/60 text-xs">MCP</span>
-          <span class="tag px-3 py-1.5 rounded-full bg-white/60 text-xs">HITL</span>
-          <span class="tag px-3 py-1.5 rounded-full bg-white/60 text-xs">Windmill</span>
-          <span class="tag px-3 py-1.5 rounded-full bg-white/60 text-xs">LangSmith</span>
+      <div class="card tint-amber span-3 reveal">
+        <div class="cap">Evaluation &amp; safety</div><h3>Shipping it safely</h3>
+        <div class="tag-row">
+          <button class="tag" type="button">LLM-as-a-Judge</button><button class="tag" type="button">RAG evaluation</button><button class="tag" type="button">RAGAS</button><button class="tag" type="button">Prompt evaluation</button><button class="tag" type="button">Bedrock Guardrails</button><button class="tag" type="button">Prompt-injection defence</button><button class="tag" type="button">PII protection</button>
+        </div>
+      </div>
+      <div class="card span-3 reveal" style="--d:.06s">
+        <div class="cap">ML &amp; data</div><h3>Models &amp; data</h3>
+        <div class="tag-row">
+          <button class="tag" type="button">PyTorch</button><button class="tag" type="button">scikit-learn</button><button class="tag" type="button">NumPy</button><button class="tag" type="button">Pandas</button><button class="tag" type="button">Model training</button><button class="tag" type="button">MongoDB</button>
         </div>
       </div>
 
-      <!-- Retrieval -->
-      <div class="glass p-7 md:col-span-3 reveal" style="background: linear-gradient(135deg, #C4F0E0 0%, #A0E0C8 100%);">
-        <div class="mono text-xs mb-3 text-[var(--ink-soft)]">VECTOR & GRAPH RETRIEVAL</div>
-        <h3 class="display text-xl font-bold mb-4">Search & memory</h3>
-        <div class="flex flex-wrap gap-2">
-          <span class="tag px-3 py-1.5 rounded-full bg-white/60 text-xs">Embeddings</span>
-          <span class="tag px-3 py-1.5 rounded-full bg-white/60 text-xs">Hybrid Search</span>
-          <span class="tag px-3 py-1.5 rounded-full bg-white/60 text-xs">MongoDB Atlas</span>
-          <span class="tag px-3 py-1.5 rounded-full bg-white/60 text-xs">Qdrant</span>
-          <span class="tag px-3 py-1.5 rounded-full bg-white/60 text-xs">Neo4j</span>
-          <span class="tag px-3 py-1.5 rounded-full bg-white/60 text-xs">Re-ranking</span>
-          <span class="tag px-3 py-1.5 rounded-full bg-white/60 text-xs">Document Chunking</span>
-        </div>
-      </div>
-
-      <!-- Languages -->
-      <div class="glass p-7 md:col-span-3 reveal">
-        <div class="mono text-xs mb-3 text-[var(--ink-soft)]">LANGUAGES</div>
-        <h3 class="display text-xl font-bold mb-4">Fluent in</h3>
-        <div class="flex flex-wrap gap-2">
-          <span class="tag px-3 py-1.5 rounded-full bg-[var(--bg-2)] text-xs">Python</span>
-          <span class="tag px-3 py-1.5 rounded-full bg-[var(--bg-2)] text-xs">SQL</span>
-          <span class="tag px-3 py-1.5 rounded-full bg-[var(--bg-2)] text-xs">MQL</span>
-        </div>
-      </div>
-
-      <!-- ML/DL -->
-      <div class="glass p-7 md:col-span-2 reveal">
-        <div class="mono text-xs mb-3 text-[var(--ink-soft)]">ML / DL</div>
-        <h3 class="display text-xl font-bold mb-4">Models</h3>
-        <div class="flex flex-wrap gap-2">
-          <span class="tag px-3 py-1.5 rounded-full bg-[var(--bg-2)] text-xs">PyTorch</span>
-          <span class="tag px-3 py-1.5 rounded-full bg-[var(--bg-2)] text-xs">Scikit-learn</span>
-          <span class="tag px-3 py-1.5 rounded-full bg-[var(--bg-2)] text-xs">Transformers</span>
-        </div>
-      </div>
-
-      <!-- Cloud -->
-      <div class="glass p-7 md:col-span-2 reveal">
-        <div class="mono text-xs mb-3 text-[var(--ink-soft)]">CLOUD & DEVOPS</div>
-        <h3 class="display text-xl font-bold mb-4">Infrastructure</h3>
-        <div class="flex flex-wrap gap-2">
-          <span class="tag px-3 py-1.5 rounded-full bg-[var(--bg-2)] text-xs">AWS Bedrock</span>
-          <span class="tag px-3 py-1.5 rounded-full bg-[var(--bg-2)] text-xs">EC2</span>
-          <span class="tag px-3 py-1.5 rounded-full bg-[var(--bg-2)] text-xs">S3</span>
-          <span class="tag px-3 py-1.5 rounded-full bg-[var(--bg-2)] text-xs">Lambda</span>
-          <span class="tag px-3 py-1.5 rounded-full bg-[var(--bg-2)] text-xs">SageMaker</span>
-          <span class="tag px-3 py-1.5 rounded-full bg-[var(--bg-2)] text-xs">Docker</span>
-          <span class="tag px-3 py-1.5 rounded-full bg-[var(--bg-2)] text-xs">FastAPI</span>
-          <span class="tag px-3 py-1.5 rounded-full bg-[var(--bg-2)] text-xs">REST APIs</span>
-          <span class="tag px-3 py-1.5 rounded-full bg-[var(--bg-2)] text-xs">PostgreSQL</span>
-          <span class="tag px-3 py-1.5 rounded-full bg-[var(--bg-2)] text-xs">Git/CI-CD</span>
-        </div>
-      </div>
-
-      <!-- Data -->
-      <div class="glass p-7 md:col-span-2 reveal">
-        <div class="mono text-xs mb-3 text-[var(--ink-soft)]">DATA</div>
-        <h3 class="display text-xl font-bold mb-4">Processing</h3>
-        <div class="flex flex-wrap gap-2">
-          <span class="tag px-3 py-1.5 rounded-full bg-[var(--bg-2)] text-xs">Pandas</span>
-          <span class="tag px-3 py-1.5 rounded-full bg-[var(--bg-2)] text-xs">NumPy</span>
-          <span class="tag px-3 py-1.5 rounded-full bg-[var(--bg-2)] text-xs">EDA</span>
-          <span class="tag px-3 py-1.5 rounded-full bg-[var(--bg-2)] text-xs">Golden Dataset</span>
+      <div class="card span-6 reveal">
+        <div class="cap">Cloud, MLOps &amp; apps</div><h3>Infrastructure</h3>
+        <div class="tag-row">
+          <button class="tag" type="button">AWS Bedrock</button><button class="tag" type="button">AgentCore</button><button class="tag" type="button">SageMaker</button><button class="tag" type="button">EC2</button><button class="tag" type="button">S3</button><button class="tag" type="button">Lambda</button><button class="tag" type="button">FastAPI</button><button class="tag" type="button">Docker</button><button class="tag" type="button">Git</button><button class="tag" type="button">Claude Code</button><button class="tag" type="button">Codex</button><button class="tag" type="button">Unsloth</button>
         </div>
       </div>
     </div>
@@ -565,215 +790,284 @@
 </section>
 
 <!-- PROJECTS -->
-<section id="projects" class="relative z-10 py-28 px-6 md:px-12">
-  <div class="max-w-7xl mx-auto">
-    <div class="section-label mb-6 reveal">04 — Projects</div>
-    <h2 class="display text-5xl md:text-7xl font-bold leading-[0.95] mb-16 reveal">
-      Selected <span class="italic text-[var(--accent)]">works</span>.
-    </h2>
-
-    <div class="grid md:grid-cols-2 gap-6">
-      <!-- Project 1 -->
-      <a href="https://www.linkedin.com/posts/omkar-khurd-98a631166_ai-knowledgeextraction-websearchai-activity-7317620356758786049-6kDI" target="_blank" class="project-card glass p-8 reveal group">
-        <div class="flex items-start justify-between mb-6">
-          <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-[#FFD4C4] to-[#FF6B4A] flex items-center justify-center">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
-          </div>
-          <svg class="project-arrow" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M7 7h10v10"/></svg>
-        </div>
-        <div class="mono text-xs text-[var(--ink-soft)] mb-2">01 / AI SEARCH ENGINE</div>
-        <h3 class="display text-3xl font-bold mb-3">ExtractAI</h3>
-        <p class="text-[var(--ink-soft)] mb-5">Online resource-grounded search engine enabling intelligent QA from open internet data. Built with agentic AI and Ollama.</p>
-        <div class="flex flex-wrap gap-2">
-          <span class="mono text-xs px-2 py-1 rounded bg-[var(--bg-2)]">Python</span>
-          <span class="mono text-xs px-2 py-1 rounded bg-[var(--bg-2)]">BeautifulSoup</span>
-          <span class="mono text-xs px-2 py-1 rounded bg-[var(--bg-2)]">DuckDuckGo</span>
-          <span class="mono text-xs px-2 py-1 rounded bg-[var(--bg-2)]">MongoDB</span>
-          <span class="mono text-xs px-2 py-1 rounded bg-[var(--bg-2)]">Ollama</span>
-        </div>
-      </a>
-
-      <!-- Project 2 -->
-      <div class="project-card glass p-8 reveal group" style="background: linear-gradient(135deg, #1A1A1A 0%, #2D2D2D 100%); color: white;">
-        <div class="flex items-start justify-between mb-6">
-          <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-[#D4C5FF] to-[#6C5CE7] flex items-center justify-center">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
-          </div>
-          <div class="ticker bg-white/10 text-white">RESEARCH</div>
-        </div>
-        <div class="mono text-xs text-white/60 mb-2">02 / NEW AI MODEL</div>
-        <h3 class="display text-3xl font-bold mb-3">Hybrid Quantized Semantic Transformer</h3>
-        <p class="text-white/70 mb-5">Designed and prototyped a 47M-parameter decoder-only Transformer from scratch with a custom hybrid-quantized weight scheme (ternary buckets + fixed-point outliers) and a purpose-built regime-switching optimizer, targeting sub-20MB footprints for edge-deployable inference. Currently validating training stability and the accuracy/compression trade-off at prototype scale.</p>
-        <div class="flex flex-wrap gap-2">
-          <span class="mono text-xs px-2 py-1 rounded bg-white/10">PyTorch</span>
-          <span class="mono text-xs px-2 py-1 rounded bg-white/10">3B tokens</span>
-          <span class="mono text-xs px-2 py-1 rounded bg-white/10">Ternary Quantization</span>
-          <span class="mono text-xs px-2 py-1 rounded bg-white/10">Custom Optimizer</span>
-        </div>
-      </div>
-
-      <!-- Project 3 -->
-      <div class="project-card glass p-8 reveal group md:col-span-2" style="background: linear-gradient(135deg, #FFE4B8 0%, #FFC966 100%);">
-        <div class="flex items-start justify-between mb-6">
-          <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-[#FFB84D] to-[#FF8C1A] flex items-center justify-center">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2M12 19v4M8 23h8"/></svg>
-          </div>
-          <div class="ticker bg-white/40 text-[#1A1A1A]">GENINTAI LAB</div>
-        </div>
-        <div class="mono text-xs text-[var(--ink-soft)] mb-2">03 / VOICE AI</div>
-        <h3 class="display text-3xl font-bold mb-3">Real-Time Agentic Voice Assistant</h3>
-        <p class="text-[var(--ink-soft)] mb-5 max-w-2xl">Engineered a voice-to-action AI system that converts natural voice commands directly into software actions — product filtering, cart management, checkout — removing manual GUI navigation. Real-time NLP workflows drive zero-click UI state updates with instant visual feedback.</p>
-        <div class="flex flex-wrap gap-2">
-          <span class="mono text-xs px-2 py-1 rounded bg-white/40">Python</span>
-          <span class="mono text-xs px-2 py-1 rounded bg-white/40">AWS Bedrock</span>
-          <span class="mono text-xs px-2 py-1 rounded bg-white/40">Sarvam AI</span>
-        </div>
-      </div>
-
-      <!-- Project 4 -->
-      <div class="project-card glass p-8 reveal group md:col-span-2" style="background: linear-gradient(135deg, #C4F0E0 0%, #A0E0C8 100%);">
-        <div class="grid md:grid-cols-3 gap-6">
-          <div class="md:col-span-2">
-            <div class="mono text-xs text-[var(--ink-soft)] mb-2">04 / OPEN SOURCE</div>
-            <h3 class="display text-3xl font-bold mb-3">Community Contributions</h3>
-            <p class="text-[var(--ink-soft)] mb-5">Open-sourced datasets and tools for the Indian language AI community on Hugging Face.</p>
-            <div class="space-y-2">
-              <a href="https://huggingface.co/datasets/Om-7387/Marathi-OCR" target="_blank" class="flex items-center gap-2 text-sm hover:gap-3 transition-all">
-                <span>→</span> Marathi OCR Dataset — Hugging Face
-              </a>
-              <a href="https://huggingface.co/Om-7387/Hindi_Tokenizer" target="_blank" class="flex items-center gap-2 text-sm hover:gap-3 transition-all">
-                <span>→</span> Hindi Tokenizer — Hugging Face
-              </a>
-              <a href="https://medium.com/@omkarkhurd7387/graph-compressed-embeddings-why-your-rag-pipeline-doesnt-need-to-store-every-vector-in-full-4ebad8238386" target="_blank" class="flex items-center gap-2 text-sm hover:gap-3 transition-all">
-                <span>→</span> Graph-Compressed Embeddings — Medium
-              </a>
-            </div>
-          </div>
-          <div class="flex items-center justify-center">
-            <div class="text-center">
-              <div class="display text-6xl font-bold">3</div>
-              <div class="mono text-xs text-[var(--ink-soft)] mt-2">OPEN-SOURCE<br/>PROJECTS</div>
-            </div>
-          </div>
-        </div>
-      </div>
+<section id="projects">
+  <div class="wrap">
+    <div class="label reveal">04 — Projects</div>
+    <div class="sec-head">
+      <h2 class="title reveal">Selected <em class="c-accent">works</em>.</h2>
+      <p class="lede reveal">Production systems from BostonLogix, things I've built on my own, and what's currently in the lab.</p>
     </div>
+
+    <div class="filters reveal" role="group" aria-label="Filter projects" id="projFilters">
+      <button class="chip" type="button" data-filter="all" aria-pressed="true">All<span class="n"></span></button>
+      <button class="chip" type="button" data-filter="production" aria-pressed="false">Production<span class="n"></span></button>
+      <button class="chip" type="button" data-filter="personal" aria-pressed="false">Personal builds<span class="n"></span></button>
+      <button class="chip" type="button" data-filter="lab" aria-pressed="false">In the lab<span class="n"></span></button>
+      <button class="chip" type="button" data-filter="opensource" aria-pressed="false">Open source<span class="n"></span></button>
+    </div>
+    <div class="skill-filter" id="skillFilter" role="status"><svg class="i"><use href="#i-search"/></svg><span id="skillFilterText"></span><button type="button" id="skillClear">Clear</button></div>
+
+    <div class="proj-grid" id="projGrid">
+      <!-- Production -->
+      <article class="card proj wide lift reveal" data-cat="production" data-skills="lora peft sft custom-model-import amazon-bedrock aws-bedrock hugging-face-transformers mongodb mql python">
+        <div class="proj-top"><div class="ico c1"><svg class="i"><use href="#i-db"/></svg></div><span class="pill">BOSTONLOGIX · PRODUCTION</span></div>
+        <div class="kind">01 / Fine-tuned LLM</div>
+        <h3>SpecSafe Domain LLM</h3>
+        <p>Qwen2.5-Coder-14B fine-tuned with LoRA SFT on 15K domain examples to write MongoDB queries and answer product questions. Served on Amazon Bedrock Custom Model Import — 5,000+ end users, 10K+ requests per workday, 10.92B+ tokens processed.</p>
+        <div class="tags"><span class="code-tag">Qwen2.5-Coder-14B</span><span class="code-tag">LoRA SFT · FP16</span><span class="code-tag">Bedrock Custom Model Import</span><span class="code-tag">MongoDB</span></div>
+      </article>
+
+      <article class="card proj lift reveal" data-cat="production" data-skills="aws-strands-agents amazon-bedrock-agentcore agentcore aws-bedrock mcp tool-calling agentic-rag mongodb-atlas-vector-search hybrid-search re-ranking agent-memory python">
+        <div class="proj-top"><div class="ico c2"><svg class="i"><use href="#i-bot"/></svg></div><span class="pill">BOSTONLOGIX · PRODUCTION</span></div>
+        <div class="kind">02 / Agentic AI</div>
+        <h3>SpecSafe AI Assistant</h3>
+        <p>Natural-language requests mapped to platform actions via tool calling and MCP. Strands Agents on AgentCore Runtime with short- and long-term memory, plus agentic RAG that lifted retrieval precision by 30%.</p>
+        <div class="tags"><span class="code-tag">Strands Agents</span><span class="code-tag">AgentCore</span><span class="code-tag">MCP</span><span class="code-tag">Atlas Vector Search</span></div>
+      </article>
+
+      <article class="card proj lift reveal" data-cat="production" data-skills="langgraph fastapi human-in-the-loop multi-agent-orchestration python">
+        <div class="proj-top"><div class="ico c3"><svg class="i"><use href="#i-grid"/></svg></div><span class="pill">BOSTONLOGIX · PRODUCTION</span></div>
+        <div class="kind">03 / Multi-agent</div>
+        <h3>Template Generator</h3>
+        <p>Multi-agent workflow that turns client requirements and spreadsheets into structured UI templates, with a human approval step. Cut template creation time by about 90%.</p>
+        <div class="tags"><span class="code-tag">LangGraph</span><span class="code-tag">FastAPI</span><span class="code-tag">HITL</span></div>
+      </article>
+
+      <article class="card proj lift reveal" data-cat="production" data-skills="embeddings python">
+        <div class="proj-top"><div class="ico c4"><svg class="i"><use href="#i-star"/></svg></div><span class="pill">BOSTONLOGIX · PRODUCTION</span></div>
+        <div class="kind">04 / Recommender</div>
+        <h3>Hybrid Object Recommender</h3>
+        <p>An ML ranking model combined with vector similarity search for object matching — better match relevance and fewer false positives.</p>
+        <div class="tags"><span class="code-tag">ML ranking</span><span class="code-tag">Vector similarity</span></div>
+      </article>
+
+      <!-- Personal -->
+      <article class="card proj lift reveal" data-cat="personal" data-skills="ocr amazon-bedrock aws-bedrock amazon-nova bedrock-knowledge-bases s3 fastapi python">
+        <div class="proj-top"><div class="ico c5"><svg class="i"><use href="#i-shield"/></svg></div><span class="pill">PERSONAL BUILD</span></div>
+        <div class="kind">05 / Compliance RAG</div>
+        <h3>Health Assistant — FSSAI Checker</h3>
+        <p>Scans a food label with OCR, then reasons over retrieved FSSAI regulations to return a compliance check and an age-based healthy / not-healthy verdict with reasons. Every verdict is grounded in retrieved rules.</p>
+        <div class="tags"><span class="code-tag">Bedrock (Claude, Nova)</span><span class="code-tag">Knowledge Bases</span><span class="code-tag">S3</span><span class="code-tag">OCR</span><span class="code-tag">FastAPI</span><span class="code-tag">Next.js</span></div>
+      </article>
+
+      <article class="card proj lift reveal" data-cat="personal opensource" data-skills="amazon-bedrock aws-bedrock mongodb-atlas-vector-search s3 embeddings python">
+        <div class="proj-top"><div class="ico c6"><svg class="i"><use href="#i-mic"/></svg></div><a class="icon-btn" href="https://github.com/Omkar-74430/Voice-Support-Agent" target="_blank" rel="noopener" aria-label="Voice Support Agent on GitHub"><svg class="i fill"><use href="#i-gh"/></svg></a></div>
+        <div class="kind">06 / Voice AI</div>
+        <h3>Enterprise Voice Support Agent</h3>
+        <p>Real-time conversational voice agent with RAG grounding over enterprise documents and metadata, built to resolve e-commerce and pharma support queries.</p>
+        <div class="tags"><span class="code-tag">AWS Bedrock</span><span class="code-tag">Sarvam Bulbul v3 TTS</span><span class="code-tag">Atlas Vector Search</span><span class="code-tag">S3</span></div>
+        <div class="links"><a href="https://github.com/Omkar-74430/Voice-Support-Agent" target="_blank" rel="noopener">Source on GitHub <svg class="i ext"><use href="#i-arrow"/></svg></a></div>
+      </article>
+
+      <!-- Open source -->
+      <article class="card proj third lift reveal" data-cat="opensource" data-skills="ocr hugging-face-transformers">
+        <div class="proj-top"><div class="ico c4" style="font-size:1.4rem">🤗</div><span class="pill" id="hfDsBadge">DATASET</span></div>
+        <div class="kind">07 / Hugging Face</div>
+        <h3>Marathi OCR Dataset</h3>
+        <p>Image–text pairs for training Marathi OCR models. <b id="projHfDl">5.9K</b> <span id="projHfLbl">downloads</span>.</p>
+        <div class="links"><a href="https://huggingface.co/datasets/Om-7387/Marathi-OCR" target="_blank" rel="noopener">View dataset <svg class="i ext"><use href="#i-arrow"/></svg></a></div>
+      </article>
+      <article class="card proj third lift reveal" data-cat="opensource" data-skills="hugging-face-transformers">
+        <div class="proj-top"><div class="ico c2" style="font-size:1.4rem">🤗</div><span class="pill">TOKENIZER</span></div>
+        <div class="kind">08 / Hugging Face</div>
+        <h3>Hindi Tokenizer</h3>
+        <p>An open Hindi tokenizer for the Indian-language AI community.</p>
+        <div class="links"><a href="https://huggingface.co/Om-7387/Hindi_Tokenizer" target="_blank" rel="noopener">View model <svg class="i ext"><use href="#i-arrow"/></svg></a></div>
+      </article>
+      <article class="card proj third lift reveal" data-cat="opensource" data-skills="embeddings neo4j python quantization">
+        <div class="proj-top"><div class="ico c3"><svg class="i"><use href="#i-cube"/></svg></div><span class="pill">ARTICLE</span></div>
+        <div class="kind">09 / Writing</div>
+        <h3>Graph-Compressed Embeddings</h3>
+        <p>Why your RAG pipeline doesn't need to store every vector in full — written up on Medium.</p>
+        <div class="links"><a href="https://medium.com/@omkarkhurd7387/graph-compressed-embeddings-why-your-rag-pipeline-doesnt-need-to-store-every-vector-in-full-4ebad8238386" target="_blank" rel="noopener">Read on Medium <svg class="i ext"><use href="#i-arrow"/></svg></a></div>
+      </article>
+
+      <!-- Lab -->
+      <article class="card proj lift reveal tint-amber" data-cat="lab" data-skills="python fastapi mongodb">
+        <div class="proj-top"><div class="ico c4"><svg class="i"><use href="#i-cube"/></svg></div><span class="pill solid" style="background:rgba(255,255,255,.4)">GENINTAI · BUILDING</span></div>
+        <div class="kind">10 / Platform</div>
+        <h3>GenIntAI Gateway</h3>
+        <p>A multi-provider LLM API gateway with a prepaid INR wallet, modality-aware routing, a model-onboarding pipeline and Python / TypeScript SDKs. Designed documentation-first so an AI coding agent can build it end to end.</p>
+        <div class="tags"><span class="code-tag">MongoDB</span><span class="code-tag">FastAPI</span><span class="code-tag">Next.js</span><span class="code-tag">SSE streaming</span></div>
+      </article>
+
+      <article class="card proj lift reveal tint-violet" data-cat="lab" data-skills="">
+        <div class="proj-top"><div class="ico c2"><svg class="i"><use href="#i-grid"/></svg></div><span class="pill solid" style="background:rgba(255,255,255,.4)">GENINTAI · OPEN-SOURCE BETA</span></div>
+        <div class="kind">11 / Developer tool</div>
+        <h3>visualtree</h3>
+        <p>A lightweight library that turns an LLM's Markdown block into animated whiteboard-style visuals — 2D first, optional 3D, themeable, and meant to plug into any LLM provider.</p>
+        <div class="tags"><span class="code-tag">JSON schema</span><span class="code-tag">SVG animation</span><span class="code-tag">MCP</span><span class="code-tag">MIT</span></div>
+        <div class="links"><a href="https://github.com/GenIntAI-com" target="_blank" rel="noopener">GenIntAI on GitHub <svg class="i ext"><use href="#i-arrow"/></svg></a></div>
+      </article>
+
+      <article class="card proj lift reveal tint-mint" data-cat="lab" data-skills="pytorch">
+        <div class="proj-top"><div class="ico c3"><svg class="i"><use href="#i-bot"/></svg></div><span class="pill solid" style="background:rgba(255,255,255,.4)">GENINTAI · PROTOTYPING</span></div>
+        <div class="kind">12 / Real-time AI</div>
+        <h3>Live AI Video-Call Characters</h3>
+        <p>A video call where the other window is a 3D-style character with expressions, motion and voice, driven live by an LLM stream. Staged proofs of concept — starting with one realistic human character.</p>
+        <div class="tags"><span class="code-tag">LLM streaming</span><span class="code-tag">Voice</span><span class="code-tag">3D character</span></div>
+      </article>
+
+      <article class="card proj lift reveal tint-coral" data-cat="lab" data-skills="pytorch">
+        <div class="proj-top"><div class="ico c1"><svg class="i"><use href="#i-mic"/></svg></div><span class="pill solid" style="background:rgba(255,255,255,.4)">GENINTAI · EARLY STAGE</span></div>
+        <div class="kind">13 / Speech</div>
+        <h3>English + Hindi Voice Model</h3>
+        <p>A small, efficient voice model for English and Hindi that runs on a local CPU, holds a human-like low-latency conversation, and can call tools — with a custom runtime to make that practical.</p>
+        <div class="tags"><span class="code-tag">CPU inference</span><span class="code-tag">TTS / ASR</span><span class="code-tag">Low latency</span></div>
+      </article>
+    </div>
+    <p class="proj-empty" id="projEmpty">No projects match that combination — try another filter.</p>
+    <div class="earlier reveal"><span class="mono">Earlier:</span><a class="pill" href="https://github.com/Omkar-74430/ExtractAI" target="_blank" rel="noopener">ExtractAI — grounded web-search QA with agentic AI + Ollama ↗</a></div>
   </div>
 </section>
 
 <!-- RESEARCH -->
-<section id="research" class="relative z-10 py-28 px-6 md:px-12">
-  <div class="max-w-7xl mx-auto">
-    <div class="section-label mb-6 reveal">05 — Research</div>
-    <h2 class="display text-5xl md:text-7xl font-bold leading-[0.95] mb-16 reveal">
-      Ongoing <span class="italic text-[var(--accent-2)]">explorations</span>.
-    </h2>
+<section id="research">
+  <div class="wrap">
+    <div class="label reveal">05 — Research · GenIntAI Lab</div>
+    <div class="sec-head">
+      <h2 class="title reveal">Doing more with <em class="c-violet">less</em>.</h2>
+      <p class="lede reveal">Four research programmes on memory, precision and storage. Public write-ups and code live in the <a class="c-accent" href="https://github.com/GenIntAI-com/genintai-research" target="_blank" rel="noopener" style="text-decoration:underline">genintai-research</a> repo and the <a class="c-accent" href="https://genintai.in/research.html" target="_blank" rel="noopener" style="text-decoration:underline">research log</a>.</p>
+    </div>
 
-    <div class="grid md:grid-cols-2 gap-4">
-      <div class="glass p-7 reveal group hover:bg-[var(--bg-2)] transition-colors">
-        <div class="mono text-xs text-[var(--accent)] mb-3">RESEARCH 01</div>
-        <h3 class="display text-2xl font-bold mb-2">Non-Autoregressive Parallel Generative Transformer</h3>
-        <p class="text-[var(--ink-soft)] text-sm">Exploring parallel decoding architectures that break free from sequential token generation.</p>
-      </div>
-      <div class="glass p-7 reveal group hover:bg-[var(--bg-2)] transition-colors">
-        <div class="mono text-xs text-[var(--accent-2)] mb-3">RESEARCH 02</div>
-        <h3 class="display text-2xl font-bold mb-2">LLM Memory: KV Cache → DNA Structure</h3>
-        <p class="text-[var(--ink-soft)] text-sm">Reimagining KV cache management through biological memory metaphors.</p>
-      </div>
-      <div class="glass p-7 reveal group hover:bg-[var(--bg-2)] transition-colors">
-        <div class="mono text-xs text-[var(--accent-3)] mb-3">RESEARCH 03</div>
-        <h3 class="display text-2xl font-bold mb-2">Vector-less Memory: GAR Architecture</h3>
-        <p class="text-[var(--ink-soft)] text-sm">Graph Argument Retrieval — a new paradigm beyond vector storage for LLM memory.</p>
-      </div>
-      <div class="glass p-7 reveal group hover:bg-[var(--bg-2)] transition-colors">
-        <div class="mono text-xs text-[#FFB84D] mb-3">RESEARCH 04</div>
-        <h3 class="display text-2xl font-bold mb-2">Ternary Language Model Training</h3>
-        <p class="text-[var(--ink-soft)] text-sm">Pushing extreme quantization to maintain semantic reasoning at ultra-low bit-widths.</p>
-      </div>
+    <div class="res-grid">
+      <article class="card res reveal" data-skills="pytorch python">
+        <div class="head"><span class="mono c-accent" style="font-size:.72rem;letter-spacing:.1em">PROGRAMME 01</span><span class="status-pill">Experiments running</span></div>
+        <h3>Tree-Memory Architecture</h3>
+        <p class="d">A hierarchical, log-time memory as an alternative to scanning every past token — aiming for full-attention accuracy at a fraction of the reads.</p>
+        <div class="big"><span class="counter" data-count="189">0</span> <small>reads at 1,048,576 addresses</small></div>
+        <p class="d" style="margin-top:4px">100% recall, the same as full attention — roughly <b>5,500× fewer reads</b> than scanning every address.</p>
+        <div class="viz">
+          <svg class="tree-svg" id="treeSvg" viewBox="0 0 460 150" role="img" aria-label="Illustration of a lookup walking one root-to-leaf path in a binary tree"></svg>
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-top:6px;gap:10px;flex-wrap:wrap">
+            <span class="viz-cap">Illustration: a lookup follows one path, not every leaf</span>
+            <button class="btn btn-ghost btn-sm" id="treeRun" type="button"><svg class="i"><use href="#i-refresh"/></svg>Run a lookup</button>
+          </div>
+        </div>
+        <div class="links"><a href="https://genintai.in/products.html#tree-memory" target="_blank" rel="noopener">Read more <svg class="i ext"><use href="#i-arrow"/></svg></a></div>
+      </article>
+
+      <article class="card res reveal" style="--d:.08s" data-skills="pytorch quantization">
+        <div class="head"><span class="mono c-violet" style="font-size:.72rem;letter-spacing:.1em">PROGRAMME 02</span><span class="status-pill">Training in progress</span></div>
+        <h3>Ternary-100M Language Model</h3>
+        <p class="d">A small language model whose weights live in {−1, 0, +1} — about 1.58 bits per weight — built to run on phones and edge devices. Byte-level input, tree memory, trained from scratch.</p>
+        <div class="big">1.58 <small>bits per weight</small></div>
+        <div class="viz">
+          <div class="tern" id="tern" role="img" aria-label="Random sample of a ternary weight matrix"></div>
+          <div class="legend"><span><i style="background:var(--accent-2)"></i>−1</span><span><i style="background:var(--border-strong)"></i>0</span><span><i style="background:var(--accent)"></i>+1</span>
+            <button class="btn btn-ghost btn-sm" id="ternShuffle" type="button" style="margin-left:auto"><svg class="i"><use href="#i-refresh"/></svg>Shuffle</button></div>
+        </div>
+        <div class="links"><a href="https://genintai.in/products.html#ternary" target="_blank" rel="noopener">Read more <svg class="i ext"><use href="#i-arrow"/></svg></a></div>
+      </article>
+
+      <article class="card res reveal" data-skills="pytorch quantization hugging-face-transformers">
+        <div class="head"><span class="mono c-mint" style="font-size:.72rem;letter-spacing:.1em">PROGRAMME 03</span><span class="status-pill">v1 prototype</span></div>
+        <h3>SHVQ-LR Weight Compression</h3>
+        <p class="d">Post-training compression with a codebook plus a low-rank correction. Qwen3.5-4B shrinks from 7.83 GiB to 1.22 GiB (about 6.4× smaller).</p>
+        <div class="viz">
+          <div class="bars" id="shvqBars">
+            <div class="bar-row"><div class="lab"><span>Qwen3.5-4B · FP16</span><b>7.83 GiB</b></div><div class="bar b1"><i data-w="100"></i></div></div>
+            <div class="bar-row"><div class="lab"><span>SHVQ-LR compressed</span><b>1.22 GiB</b></div><div class="bar b2"><i data-w="15.6"></i></div></div>
+          </div>
+        </div>
+        <div class="links"><a href="https://genintai.in/products.html#shvq" target="_blank" rel="noopener">Read more <svg class="i ext"><use href="#i-arrow"/></svg></a></div>
+      </article>
+
+      <article class="card res reveal" style="--d:.08s" data-skills="embeddings neo4j python quantization">
+        <div class="head"><span class="mono" style="font-size:.72rem;letter-spacing:.1em;color:#B5760A">PROGRAMME 04</span><span class="status-pill">Python package + paper</span></div>
+        <h3>Graph-Compressed Embeddings</h3>
+        <p class="d">Vector storage as shared anchor vectors plus quantized residuals, with a Neo4j-integrated Python package — so a RAG index doesn't store every vector in full.</p>
+        <div class="viz">
+          <svg class="gce-svg" id="gceSvg" viewBox="0 0 460 150" role="img" aria-label="Illustration: anchor vectors with small quantized residual points attached"></svg>
+          <div class="viz-cap">Illustration: anchors (orange) + quantized residuals (violet)</div>
+        </div>
+        <div class="links"><a href="https://genintai.in/products.html#gce" target="_blank" rel="noopener">Read more <svg class="i ext"><use href="#i-arrow"/></svg></a><a href="https://medium.com/@omkarkhurd7387/graph-compressed-embeddings-why-your-rag-pipeline-doesnt-need-to-store-every-vector-in-full-4ebad8238386" target="_blank" rel="noopener">Medium article <svg class="i ext"><use href="#i-arrow"/></svg></a></div>
+      </article>
+    </div>
+
+    <div class="mono reveal" style="margin:34px 0 4px;font-size:.74rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)">Ongoing explorations</div>
+    <div class="explore">
+      <div class="card reveal"><span class="mono c-accent" style="font-size:.7rem">EXPLORATION A</span><h4>Non-autoregressive parallel generation</h4><p>Parallel decoding architectures that break free from one-token-at-a-time generation.</p></div>
+      <div class="card reveal" style="--d:.06s"><span class="mono c-violet" style="font-size:.7rem">EXPLORATION B</span><h4>KV cache with a DNA-inspired structure</h4><p>Rethinking cache management through biological memory metaphors.</p></div>
+      <div class="card reveal" style="--d:.12s"><span class="mono c-mint" style="font-size:.7rem">EXPLORATION C</span><h4>Vector-less memory: GAR</h4><p>Graph Argument Retrieval — a memory approach beyond plain vector storage.</p></div>
     </div>
   </div>
 </section>
 
-<!-- CERTIFICATIONS & EDUCATION -->
-<section class="relative z-10 py-28 px-6 md:px-12">
-  <div class="max-w-7xl mx-auto">
-    <div class="grid md:grid-cols-2 gap-12">
-      <div>
-        <div class="section-label mb-6 reveal">06 — Certifications</div>
-        <h2 class="display text-4xl md:text-5xl font-bold leading-[0.95] mb-8 reveal">
-          Credentials.
-        </h2>
-        <div class="space-y-3">
-          <div class="glass p-5 reveal flex items-center gap-4">
-            <div class="w-10 h-10 rounded-xl bg-[#D4C5FF] flex items-center justify-center flex-shrink-0">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 15l-3 6 1-4-4-3h6l-1-4 3 6z"/></svg>
-            </div>
-            <div>
-              <div class="font-semibold text-sm">Azure Data Fundamentals (DP900)</div>
-              <div class="mono text-xs text-[var(--ink-soft)]">Microsoft Azure</div>
-            </div>
-          </div>
-          <div class="glass p-5 reveal flex items-center gap-4">
-            <div class="w-10 h-10 rounded-xl bg-[#FFD4C4] flex items-center justify-center flex-shrink-0">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 15l-3 6 1-4-4-3h6l-1-4 3 6z"/></svg>
-            </div>
-            <div>
-              <div class="font-semibold text-sm">IBM Data Science</div>
-              <div class="mono text-xs text-[var(--ink-soft)]">Coursera</div>
-            </div>
-          </div>
-          <div class="glass p-5 reveal flex items-center gap-4">
-            <div class="w-10 h-10 rounded-xl bg-[#C4F0E0] flex items-center justify-center flex-shrink-0">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 15l-3 6 1-4-4-3h6l-1-4 3 6z"/></svg>
-            </div>
-            <div>
-              <div class="font-semibold text-sm">DeepLearning.AI Data Engineering</div>
-              <div class="mono text-xs text-[var(--ink-soft)]">AWS Professional Certificate</div>
-            </div>
-          </div>
-          <div class="glass p-5 reveal flex items-center gap-4">
-            <div class="w-10 h-10 rounded-xl bg-[#FFE4B8] flex items-center justify-center flex-shrink-0">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 15l-3 6 1-4-4-3h6l-1-4 3 6z"/></svg>
-            </div>
-            <div>
-              <div class="font-semibold text-sm">Machine Learning Foundations</div>
-              <div class="mono text-xs text-[var(--ink-soft)]">Internshala · Oct 2020</div>
-            </div>
-          </div>
-          <div class="glass p-5 reveal flex items-center gap-4">
-            <div class="w-10 h-10 rounded-xl bg-[#FFC4D4] flex items-center justify-center flex-shrink-0">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 15l-3 6 1-4-4-3h6l-1-4 3 6z"/></svg>
-            </div>
-            <div>
-              <div class="font-semibold text-sm">Project Management</div>
-              <div class="mono text-xs text-[var(--ink-soft)]">Google · Coursera</div>
-            </div>
-          </div>
+<!-- LIVE -->
+<section id="live">
+  <div class="wrap">
+    <div class="label reveal">06 — Live</div>
+    <div class="sec-head">
+      <h2 class="title reveal">Right <em class="c-mint">now</em>.</h2>
+      <p class="lede reveal">Pulled from GitHub, Hugging Face and Medium when you open this page. If a service can't be reached, the card falls back to a labelled snapshot instead of showing nothing.</p>
+    </div>
+
+    <div class="live-grid">
+      <div class="card l-4 reveal" id="pGh" data-state="loading">
+        <div class="panel-head"><h3><svg class="i fill"><use href="#i-gh"/></svg>GitHub · Omkar-74430</h3><span class="badge" data-badge>Loading</span></div>
+        <div class="kpis">
+          <div class="kpi"><b id="ghRepos">—</b><span>Public repos</span></div>
+          <div class="kpi"><b id="ghContrib">—</b><span>Contributions · 12 mo</span></div>
+          <div class="kpi"><b id="ghSince">—</b><span>On GitHub since</span></div>
         </div>
+        <div class="heat-scroll" id="heatScroll"><div class="heat" id="heat" aria-label="Contribution heatmap for the last year"></div></div>
+        <div class="legend" style="margin-top:10px">Less <i style="background:var(--heat-0)"></i><i style="background:var(--heat-1)"></i><i style="background:var(--heat-2)"></i><i style="background:var(--heat-3)"></i><i style="background:var(--heat-4)"></i> More<span id="heatNote" style="margin-left:auto"></span></div>
       </div>
 
+      <div class="card l-2 reveal" id="pHf" data-state="loading" style="--d:.08s">
+        <div class="panel-head"><h3>🤗 Hugging Face</h3><span class="badge" data-badge>Loading</span></div>
+        <ul class="feed" id="hfList">
+          <li><span class="ic">📦</span><span class="what"><a href="https://huggingface.co/datasets/Om-7387/Marathi-OCR" target="_blank" rel="noopener"><b>Marathi-OCR</b></a><small>Dataset · Marathi image–text pairs</small><small id="hfDsStat">—</small></span></li>
+          <li><span class="ic">🔤</span><span class="what"><a href="https://huggingface.co/Om-7387/Hindi_Tokenizer" target="_blank" rel="noopener"><b>Hindi_Tokenizer</b></a><small>Model · Hindi tokenizer</small><small id="hfMdStat">—</small></span></li>
+        </ul>
+        <a class="mono" style="display:inline-flex;gap:8px;align-items:center;margin-top:12px;font-size:.78rem;color:var(--accent-ink)" href="https://huggingface.co/Om-7387" target="_blank" rel="noopener">huggingface.co/Om-7387 <svg class="i ext"><use href="#i-arrow"/></svg></a>
+      </div>
+
+      <div class="card l-3 reveal" id="pAct" data-state="loading">
+        <div class="panel-head"><h3>Recent public activity</h3><span class="badge" data-badge>Loading</span></div>
+        <ul class="feed" id="actList"><li><div class="skel" style="width:100%"></div></li></ul>
+      </div>
+
+      <div class="card l-3 reveal" id="pRes" data-state="loading" style="--d:.08s">
+        <div class="panel-head"><h3>Research repo · latest commits</h3><span class="badge" data-badge>Loading</span></div>
+        <ul class="feed" id="commitList"><li><div class="skel" style="width:100%"></div></li></ul>
+        <a class="mono" style="display:inline-flex;gap:8px;align-items:center;margin-top:12px;font-size:.78rem;color:var(--accent-ink)" href="https://github.com/GenIntAI-com/genintai-research" target="_blank" rel="noopener">GenIntAI-com/genintai-research <svg class="i ext"><use href="#i-arrow"/></svg></a>
+      </div>
+
+      <div class="card l-6 reveal" id="pMed" data-state="loading">
+        <div class="panel-head"><h3>Latest writing · Medium</h3><span class="badge" data-badge>Loading</span></div>
+        <ul class="feed" id="medList"><li><div class="skel" style="width:100%"></div></li></ul>
+      </div>
+    </div>
+    <p class="fine reveal"><svg class="i" style="margin-top:3px"><use href="#i-shield"/></svg><span>Requests go straight from your browser to public APIs (GitHub, Hugging Face, rss2json for Medium). Nothing is sent to me, and responses are cached for a few minutes to stay within rate limits. GitHub only shows public activity — most of my production work lives in private repositories.</span></p>
+  </div>
+</section>
+
+<!-- CREDENTIALS -->
+<section id="credentials">
+  <div class="wrap">
+    <div class="cred-grid">
       <div>
-        <div class="section-label mb-6 reveal">07 — Education</div>
-        <h2 class="display text-4xl md:text-5xl font-bold leading-[0.95] mb-8 reveal">
-          Academic path.
-        </h2>
-        <div class="space-y-4">
-          <div class="glass p-6 reveal">
-            <div class="flex items-start justify-between mb-2">
-              <div class="mono text-xs text-[var(--accent)]">2023 — 2024</div>
-              <span class="ticker bg-[#FFD4C4]">PG DIPLOMA</span>
-            </div>
-            <h3 class="display text-xl font-bold mb-1">Big Data Analytics</h3>
-            <p class="text-sm text-[var(--ink-soft)]">Center for Development of Advanced Computing (C-DAC), Hyderabad</p>
-          </div>
-          <div class="glass p-6 reveal">
-            <div class="flex items-start justify-between mb-2">
-              <div class="mono text-xs text-[var(--accent-2)]">2019 — 2022</div>
-              <span class="ticker bg-[#D4C5FF]">B-TECH</span>
-            </div>
-            <h3 class="display text-xl font-bold mb-1">Electrical Engineering</h3>
-            <p class="text-sm text-[var(--ink-soft)]">Ashokrao Mane Group of Institution, Kolhapur</p>
-          </div>
+        <div class="label reveal">07 — Certifications</div>
+        <h2 class="title reveal">Credentials.</h2>
+        <div class="cert-list">
+          <div class="card cert reveal"><span class="ci" style="background:var(--tint-violet)"><svg class="i"><use href="#i-star"/></svg></span><div><b>Microsoft AB-620 — Copilot Studio AI Agents</b><span>Microsoft</span></div></div>
+          <div class="card cert reveal"><span class="ci" style="background:var(--tint-coral)"><svg class="i"><use href="#i-star"/></svg></span><div><b>Building with the Claude API · MCP Advanced Topics</b><span>Anthropic</span></div></div>
+          <div class="card cert reveal"><span class="ci" style="background:var(--tint-amber)"><svg class="i"><use href="#i-star"/></svg></span><div><b>Generative AI and AI Agents with Amazon Bedrock</b><span>AWS</span></div></div>
+          <div class="card cert reveal"><span class="ci" style="background:var(--tint-mint)"><svg class="i"><use href="#i-star"/></svg></span><div><b>Data Engineering Certificate</b><span>DeepLearning.AI · AWS</span></div></div>
+          <div class="card cert reveal"><span class="ci" style="background:var(--tint-violet)"><svg class="i"><use href="#i-star"/></svg></span><div><b>IBM AI Engineering Professional Certificate</b><span>IBM · Coursera</span></div></div>
+          <div class="card cert reveal"><span class="ci" style="background:var(--tint-coral)"><svg class="i"><use href="#i-star"/></svg></span><div><b>IBM Data Science Professional Certificate</b><span>IBM · Coursera</span></div></div>
+          <div class="card cert reveal"><span class="ci" style="background:var(--tint-mint)"><svg class="i"><use href="#i-star"/></svg></span><div><b>Machine Learning Trainee (5 months)</b><span>Internshala</span></div></div>
+        </div>
+      </div>
+      <div>
+        <div class="label reveal">08 — Education</div>
+        <h2 class="title reveal">Academic path.</h2>
+        <div class="edu-list">
+          <div class="card edu reveal"><div class="row"><span class="mono c-accent" style="font-size:.75rem">SEP 2023 — FEB 2024</span><span class="pill solid" style="background:var(--tint-coral)">PG DIPLOMA</span></div><h3>Big Data Analytics</h3><p>Centre for Development of Advanced Computing (C-DAC), Hyderabad</p></div>
+          <div class="card edu reveal"><div class="row"><span class="mono c-violet" style="font-size:.75rem">AUG 2019 — JUL 2022</span><span class="pill solid" style="background:var(--tint-violet)">B.TECH</span></div><h3>Electrical Engineering</h3><p>Ashokrao Mane Group of Institutions, Kolhapur</p></div>
+          <div class="card edu reveal"><div class="row"><span class="mono c-mint" style="font-size:.75rem">SEP 2016 — JUN 2019</span><span class="pill solid" style="background:var(--tint-mint)">DIPLOMA</span></div><h3>Electrical Engineering</h3><p>Ashokrao Mane Polytechnic, Kolhapur</p></div>
         </div>
       </div>
     </div>
@@ -781,138 +1075,498 @@
 </section>
 
 <!-- CONTACT -->
-<section id="contact" class="relative z-10 py-28 px-6 md:px-12">
-  <div class="max-w-7xl mx-auto">
-    <div class="glass p-10 md:p-16 reveal" style="background: linear-gradient(135deg, #FFD4C4 0%, #D4C5FF 50%, #C4F0E0 100%);">
-      <div class="section-label mb-6">08 — Contact</div>
-      <h2 class="display text-5xl md:text-8xl font-bold leading-[0.9] mb-8">
-        Let's build<br/>
-        <span class="italic">something</span> intelligent.
-      </h2>
-      <p class="text-lg md:text-xl text-[var(--ink-soft)] max-w-2xl mb-10">
-        Open to AI Engineering, LLM systems, and GenAI product roles. Currently based in Hyderabad, open to remote collaboration.
-      </p>
-      <div class="grid md:grid-cols-3 gap-4">
-        <a href="mailto:omkarkhurd7620@gmail.com" class="glass p-6 group hover:bg-white/80 transition-colors magnetic" data-magnetic>
-          <div class="mono text-xs text-[var(--ink-soft)] mb-2">EMAIL</div>
-          <div class="font-semibold text-sm break-all">omkarkhurd7620@gmail.com</div>
-          <svg class="project-arrow mt-4" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M7 7h10v10"/></svg>
-        </a>
-        <a href="https://in.linkedin.com/in/omkar-khurd-98a631166" target="_blank" class="glass p-6 group hover:bg-white/80 transition-colors magnetic" data-magnetic>
-          <div class="mono text-xs text-[var(--ink-soft)] mb-2">LINKEDIN</div>
-          <div class="font-semibold text-sm">omkar-khurd-98a631166</div>
-          <svg class="project-arrow mt-4" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M7 7h10v10"/></svg>
-        </a>
-        <a href="https://omkar-74430.github.io/Profilo/" target="_blank" class="glass p-6 group hover:bg-white/80 transition-colors magnetic" data-magnetic>
-          <div class="mono text-xs text-[var(--ink-soft)] mb-2">PORTFOLIO</div>
-          <div class="font-semibold text-sm">omkar-74430.github.io</div>
-          <svg class="project-arrow mt-4" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M7 7h10v10"/></svg>
-        </a>
+<section id="contact" style="padding-top:20px">
+  <div class="wrap">
+    <div class="contact-card reveal">
+      <div class="label" style="color:var(--soft)">09 — Contact</div>
+      <h2>Let's build<br /><em>something</em> intelligent.</h2>
+      <p class="lede" style="color:var(--soft)">Open to AI Engineer roles across agentic systems, LLM fine-tuning and RAG — based in Hyderabad, open to relocation. Send a note and I'll get back to you.</p>
+      <div class="contact-split">
+        <div>
+          <div class="copy-row">
+            <a class="btn btn-primary" href="mailto:omkarkhurd7620@gmail.com"><svg class="i"><use href="#i-mail"/></svg>omkarkhurd7620@gmail.com</a>
+            <button class="btn btn-ghost" id="copyEmail" type="button"><svg class="i"><use href="#i-copy"/></svg>Copy</button>
+          </div>
+          <div class="links-grid" style="margin-top:18px">
+            <a class="clink" href="https://www.linkedin.com/in/omkar-khurd-98a631166/" target="_blank" rel="noopener"><div class="k">LinkedIn <svg class="i ext"><use href="#i-arrow"/></svg></div><div class="v">omkar-khurd-98a631166</div></a>
+            <a class="clink" href="https://github.com/Omkar-74430" target="_blank" rel="noopener"><div class="k">GitHub <svg class="i ext"><use href="#i-arrow"/></svg></div><div class="v">Omkar-74430</div></a>
+            <a class="clink" href="https://huggingface.co/Om-7387" target="_blank" rel="noopener"><div class="k">Hugging Face <svg class="i ext"><use href="#i-arrow"/></svg></div><div class="v">Om-7387</div></a>
+            <a class="clink" href="https://medium.com/@omkarkhurd7387" target="_blank" rel="noopener"><div class="k">Medium <svg class="i ext"><use href="#i-arrow"/></svg></div><div class="v">@omkarkhurd7387</div></a>
+            <a class="clink" href="https://genintai.in" target="_blank" rel="noopener"><div class="k">GenIntAI Lab <svg class="i ext"><use href="#i-arrow"/></svg></div><div class="v">genintai.in</div></a>
+            <a class="clink" href="Omkar_Khurd_AI_Engineer_Resume.pdf" download><div class="k">Resume <svg class="i"><use href="#i-dl"/></svg></div><div class="v">PDF · updated Nov 2026</div></a>
+          </div>
+        </div>
+        <form class="msg" id="msgForm" novalidate>
+          <div style="font-family:var(--f-display);font-size:1.15rem;font-weight:600">Quick message</div>
+          <div><label for="fName">Your name</label><input id="fName" name="name" autocomplete="name" required /></div>
+          <div><label for="fTopic">What's it about?</label>
+            <select id="fTopic"><option>A role at your company</option><option>A project or collaboration</option><option>Research / GenIntAI Lab</option><option>Just saying hi</option></select></div>
+          <div><label for="fMsg">Message</label><textarea id="fMsg" name="message" required></textarea></div>
+          <button class="btn btn-primary" type="submit" style="justify-content:center">Open in my email app <svg class="i"><use href="#i-right"/></svg></button>
+          <p style="font-size:.74rem;color:var(--muted)">Opens a pre-filled email draft — no data is stored or sent by this page.</p>
+        </form>
       </div>
     </div>
   </div>
 </section>
+</main>
 
-<!-- FOOTER -->
-<footer class="relative z-10 py-10 px-6 md:px-12 border-t border-[var(--border)]">
-  <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-4">
-    <div class="flex items-center gap-3">
-      <div class="w-8 h-8 rounded-lg bg-[#1A1A1A] text-white flex items-center justify-center font-bold display text-sm">O</div>
-      <div class="mono text-xs text-[var(--ink-soft)]">© 2025 Omkar Khurd · Built with curiosity</div>
-    </div>
-    <div class="mono text-xs text-[var(--ink-soft)]">Hyderabad, India · <span id="time"></span></div>
+<footer>
+  <div class="wrap foot">
+    <div style="display:flex;align-items:center;gap:12px"><span class="brand-mark" style="width:30px;height:30px;border-radius:9px;font-size:.85rem">O</span><span>© 2026 Omkar Khurd · Built with curiosity</span></div>
+    <div>Hyderabad, India · <span id="footTime"></span> · Last updated 2 Dec 2026</div>
   </div>
 </footer>
 
+<button class="icon-btn to-top" id="toTop" aria-label="Back to top"><svg class="i"><use href="#i-up"/></svg></button>
+<div class="toast" id="toast" role="status" aria-live="polite"><span id="toastMsg"></span><button type="button" id="toastAct" hidden></button></div>
+
+<dialog class="palette" id="palette" aria-label="Command menu">
+  <div class="pal-in"><svg class="i"><use href="#i-search"/></svg><input id="palInput" placeholder="Jump to a section or run an action…" aria-label="Search commands" autocomplete="off" /><kbd class="mono" style="font-size:.7rem;color:var(--muted)">Esc</kbd></div>
+  <ul class="pal-list" id="palList" role="listbox"></ul>
+  <div class="pal-foot"><span>↑↓ navigate</span><span>↵ select</span></div>
+</dialog>
+
 <script>
-  // Custom cursor
-  const dot = document.querySelector('.cursor-dot');
-  const ring = document.querySelector('.cursor-ring');
-  let mx = 0, my = 0, rx = 0, ry = 0;
-  window.addEventListener('mousemove', (e) => {
-    mx = e.clientX; my = e.clientY;
-    dot.style.left = mx + 'px'; dot.style.top = my + 'px';
-  });
-  function animateRing() {
-    rx += (mx - rx) * 0.15; ry += (my - ry) * 0.15;
-    ring.style.left = rx + 'px'; ring.style.top = ry + 'px';
-    requestAnimationFrame(animateRing);
-  }
-  animateRing();
-  document.querySelectorAll('a, button, summary, details, .magnetic').forEach(el => {
-    el.addEventListener('mouseenter', () => ring.classList.add('hover'));
-    el.addEventListener('mouseleave', () => ring.classList.remove('hover'));
-  });
-  // Hide custom cursor on touch devices
-  if ('ontouchstart' in window) {
-    dot.style.display = 'none'; ring.style.display = 'none';
-    document.body.style.cursor = 'auto';
+(function () {
+  'use strict';
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+  var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var EMAIL = 'omkarkhurd7620@gmail.com';
+  var GH_USER = 'Omkar-74430', GH_ORG = 'GenIntAI-com', RESEARCH_REPO = 'genintai-research', HF_USER = 'Om-7387', MEDIUM = 'omkarkhurd7387';
+  var JOB_START = new Date(2024, 3, 11); // 11 Apr 2024
+  var slug = function (t) { return t.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, ''); };
+  var store = { get: function (k) { try { return window.sessionStorage.getItem(k); } catch (e) { return null; } }, set: function (k, v) { try { window.sessionStorage.setItem(k, v); } catch (e) {} } };
+  var el = function (tag, cls, text) { var n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; };
+  var safeUrl = function (u, hosts) { try { var x = new URL(u); return x.protocol === 'https:' && hosts.some(function (h) { return x.hostname === h || x.hostname.endsWith('.' + h); }) ? x.href : null; } catch (e) { return null; } };
+  var fmtNum = function (n) { return n >= 1000 ? (Math.round(n / 100) / 10) + 'K' : String(n); };
+
+  /* ---------- Toast ---------- */
+  var toastTimer;
+  function toast(msg, actLabel, actFn) {
+    var t = $('#toast'), a = $('#toastAct');
+    $('#toastMsg').textContent = msg;
+    if (actLabel) { a.hidden = false; a.textContent = actLabel; a.onclick = function () { actFn(); t.classList.remove('on'); }; } else { a.hidden = true; a.onclick = null; }
+    t.classList.add('on'); clearTimeout(toastTimer); toastTimer = setTimeout(function () { t.classList.remove('on'); }, actLabel ? 5200 : 2600);
   }
 
-  // Magnetic effect
-  document.querySelectorAll('[data-magnetic]').forEach(el => {
-    el.addEventListener('mousemove', (e) => {
-      const rect = el.getBoundingClientRect();
-      const x = e.clientX - rect.left - rect.width / 2;
-      const y = e.clientY - rect.top - rect.height / 2;
-      el.style.transform = `translate(${x * 0.2}px, ${y * 0.2}px)`;
+  /* ---------- Nav: sticky style, mobile menu, scrollspy, progress, to-top ---------- */
+  var nav = $('#nav'), menuBtn = $('#menuBtn'), progress = $('#progress'), toTop = $('#toTop');
+  function onScroll() {
+    var y = window.scrollY || document.documentElement.scrollTop;
+    nav.classList.toggle('stuck', y > 24);
+    var h = document.documentElement.scrollHeight - window.innerHeight;
+    progress.style.transform = 'scaleX(' + (h > 0 ? Math.min(1, y / h) : 0) + ')';
+    toTop.classList.toggle('on', y > 900);
+  }
+  window.addEventListener('scroll', onScroll, { passive: true }); onScroll();
+  toTop.addEventListener('click', function () { window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' }); });
+  function closeMenu() { nav.classList.remove('open'); menuBtn.setAttribute('aria-expanded', 'false'); menuBtn.setAttribute('aria-label', 'Open menu'); }
+  menuBtn.addEventListener('click', function () { var o = nav.classList.toggle('open'); menuBtn.setAttribute('aria-expanded', String(o)); menuBtn.setAttribute('aria-label', o ? 'Close menu' : 'Open menu'); });
+  $$('#navLinks a').forEach(function (a) { a.addEventListener('click', closeMenu); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeMenu(); });
+  if ('IntersectionObserver' in window) {
+    var spy = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (e.isIntersecting) { $$('#navLinks a').forEach(function (a) { a.removeAttribute('aria-current'); if (a.getAttribute('href') === '#' + e.target.id) a.setAttribute('aria-current', 'true'); }); } });
+    }, { rootMargin: '-40% 0px -55% 0px' });
+    $$('main section[id]').forEach(function (s) { spy.observe(s); });
+  }
+
+  /* ---------- Reveal ---------- */
+  if ('IntersectionObserver' in window && !reduce) {
+    var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }); }, { threshold: 0.08, rootMargin: '0px 0px -4% 0px' });
+    $$('.reveal').forEach(function (n) { io.observe(n); });
+  } else { $$('.reveal').forEach(function (n) { n.classList.add('in'); }); }
+
+  /* ---------- Counters ---------- */
+  function runCounter(n) {
+    var target = parseFloat(n.dataset.count), dec = parseInt(n.dataset.decimals || '0', 10), suf = n.dataset.suffix || '';
+    var fmt = function (v) { return (dec ? v.toFixed(dec) : Math.round(v).toLocaleString('en-US')) + suf; };
+    if (reduce) { n.textContent = fmt(target); return; }
+    var t0 = null, dur = 1400;
+    (function step(ts) { if (!t0) t0 = ts; var p = Math.min(1, (ts - t0) / dur), eased = 1 - Math.pow(1 - p, 3); n.textContent = fmt(target * eased); if (p < 1) requestAnimationFrame(step); })(performance.now());
+  }
+  if ('IntersectionObserver' in window) {
+    var cio = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting && !e.target.dataset.done) { e.target.dataset.done = '1'; runCounter(e.target); } }); }, { threshold: 0.5 });
+    $$('.counter').forEach(function (n) { cio.observe(n); });
+  } else { $$('.counter').forEach(runCounter); }
+
+  /* ---------- Typed line ---------- */
+  var phrases = ['agentic systems on AWS.', 'fine-tuned domain LLMs.', 'RAG that cites its sources.', 'models that do more with less.'];
+  var typedEl = $('#typed');
+  if (reduce) { typedEl.textContent = phrases[0]; }
+  else {
+    var pi = 0, ci = 0, del = false;
+    (function tick() {
+      var full = phrases[pi];
+      typedEl.textContent = full.slice(0, ci);
+      var d = del ? 28 : 55;
+      if (!del && ci === full.length) { del = true; d = 1700; }
+      else if (del && ci === 0) { del = false; pi = (pi + 1) % phrases.length; d = 350; }
+      ci += del ? -1 : 1;
+      setTimeout(tick, d);
+    })();
+  }
+
+  /* ---------- Marquee ---------- */
+  var words = ['Agentic AI', 'LLM Fine-Tuning', 'RAG Systems', 'MCP', 'AWS Bedrock', 'Vector Search', 'Ternary Models', 'Tree Memory', 'Weight Compression'];
+  var colors = ['', 'var(--accent-ink)', '', 'var(--violet-ink)', '', 'var(--mint-ink)', '', 'var(--accent-ink)', ''];
+  var mq = $('#marquee');
+  for (var rep = 0; rep < 2; rep++) words.forEach(function (w, i) { var s = el('span', '', w); if (colors[i]) s.style.color = colors[i]; mq.appendChild(s); });
+
+  /* ---------- Clocks & tenure ---------- */
+  function istParts() { return new Intl.DateTimeFormat('en-GB', { hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false, timeZone: 'Asia/Kolkata' }).format(new Date()); }
+  function tzDelta() {
+    var visitor = -new Date().getTimezoneOffset(), diff = 330 - visitor;
+    if (diff === 0) return 'Hyderabad · same time zone as you';
+    var a = Math.abs(diff), h = Math.floor(a / 60), m = a % 60, s = (h ? h + 'h' : '') + (m ? ' ' + m + 'm' : '');
+    return 'Hyderabad · IST · ' + s.trim() + (diff > 0 ? ' ahead of you' : ' behind you');
+  }
+  function tenureText() {
+    var now = new Date(), y = now.getFullYear() - JOB_START.getFullYear(), m = now.getMonth() - JOB_START.getMonth();
+    if (now.getDate() < JOB_START.getDate()) m -= 1;
+    if (m < 0) { y -= 1; m += 12; }
+    return y + ' yr' + (y === 1 ? '' : 's') + ' ' + m + ' mo';
+  }
+  function tickClock() { var t = istParts(); $('#clock').textContent = t; $('#footTime').textContent = 'IST ' + t.slice(0, 5); }
+  tickClock(); setInterval(tickClock, 1000);
+  $('#tzDelta').textContent = tzDelta();
+  $('#hTenure').textContent = tenureText(); $('#tenure2').textContent = tenureText() + ' and counting';
+
+  /* ---------- Lifecycle steps (tap/hover highlight) ---------- */
+  $$('#lcSteps .lc-step').forEach(function (b) { b.addEventListener('click', function () { $$('#lcSteps .lc-step').forEach(function (x) { x.classList.remove('active'); }); b.classList.add('active'); }); });
+
+  /* ---------- Accordion: expand all ---------- */
+  var expBtn = $('#expandAll');
+  expBtn.addEventListener('click', function () {
+    var open = expBtn.getAttribute('aria-pressed') !== 'true';
+    $$('details.acc').forEach(function (d) { d.open = open; });
+    expBtn.setAttribute('aria-pressed', String(open)); expBtn.textContent = open ? 'Collapse all' : 'Expand all';
+  });
+
+  /* ---------- Skills <-> projects ---------- */
+  var activeSkill = null, activeCat = 'all';
+  var cards = $$('[data-skills]');
+  var projCards = $$('#projGrid .proj');
+  var skillTags = $$('#skillBento .tag');
+  skillTags.forEach(function (t) { t.dataset.slug = slug(t.textContent); t.setAttribute('aria-pressed', 'false'); });
+  function matchCount(s) { return cards.filter(function (c) { return (c.dataset.skills || '').split(/\s+/).indexOf(s) > -1; }).length; }
+  function applyFilters() {
+    var visible = 0;
+    projCards.forEach(function (c) {
+      var inCat = activeCat === 'all' || (c.dataset.cat || '').split(/\s+/).indexOf(activeCat) > -1;
+      c.hidden = !inCat;
+      if (inCat) visible++;
     });
-    el.addEventListener('mouseleave', () => { el.style.transform = ''; });
+    cards.forEach(function (c) {
+      var m = activeSkill && (c.dataset.skills || '').split(/\s+/).indexOf(activeSkill) > -1;
+      c.classList.toggle('match', !!m);
+      c.classList.toggle('dim', !!activeSkill && !m);
+    });
+    $('#projEmpty').style.display = visible ? 'none' : 'block';
+    $$('#projFilters .chip').forEach(function (c) { c.setAttribute('aria-pressed', String(c.dataset.filter === activeCat)); });
+    skillTags.forEach(function (t) { t.setAttribute('aria-pressed', String(t.dataset.slug === activeSkill)); });
+    var sf = $('#skillFilter'); sf.classList.toggle('on', !!activeSkill);
+  }
+  function setSkill(s, label) {
+    if (activeSkill === s) { activeSkill = null; applyFilters(); return; }
+    var n = matchCount(s);
+    if (!n) { activeSkill = null; applyFilters(); toast('No featured project is tagged with ' + label + ' yet.'); return; }
+    activeSkill = s; activeCat = 'all'; applyFilters();
+    $('#skillFilterText').textContent = 'Highlighting ' + n + ' item' + (n > 1 ? 's' : '') + ' that use ' + label;
+    toast(n + ' item' + (n > 1 ? 's' : '') + ' use ' + label, 'View', function () { document.getElementById('projects').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' }); });
+  }
+  skillTags.forEach(function (t) { t.addEventListener('click', function () { setSkill(t.dataset.slug, t.textContent); }); });
+  $('#skillClear').addEventListener('click', function () { activeSkill = null; applyFilters(); });
+  $$('#projFilters .chip').forEach(function (c) {
+    var f = c.dataset.filter, n = f === 'all' ? projCards.length : projCards.filter(function (p) { return (p.dataset.cat || '').split(/\s+/).indexOf(f) > -1; }).length;
+    $('.n', c).textContent = n;
+    c.addEventListener('click', function () { activeCat = f; applyFilters(); });
   });
+  applyFilters();
 
-  // Scroll progress
-  const indicator = document.getElementById('scrollIndicator');
-  window.addEventListener('scroll', () => {
-    const h = document.documentElement;
-    const pct = (h.scrollTop) / (h.scrollHeight - h.clientHeight);
-    indicator.style.transform = `scaleX(${pct})`;
-  });
+  /* ---------- Tree illustration ---------- */
+  var NS = 'http://www.w3.org/2000/svg';
+  (function buildTree() {
+    var svg = $('#treeSvg'), depth = 4, W = 460, H = 150, padY = 18, levelH = (H - padY * 2) / depth, nodes = [];
+    for (var d = 0; d <= depth; d++) { var count = Math.pow(2, d); for (var i = 0; i < count; i++) nodes.push({ d: d, i: i, x: (i + 0.5) * W / count, y: padY + d * levelH }); }
+    var idx = function (d, i) { return Math.pow(2, d) - 1 + i; };
+    nodes.forEach(function (n) {
+      if (n.d === 0) return;
+      var p = nodes[idx(n.d - 1, n.i >> 1)];
+      var l = document.createElementNS(NS, 'line'); l.setAttribute('x1', p.x); l.setAttribute('y1', p.y); l.setAttribute('x2', n.x); l.setAttribute('y2', n.y); l.setAttribute('class', 'edge'); l.dataset.k = n.d + '-' + n.i; svg.appendChild(l);
+    });
+    nodes.forEach(function (n) { var c = document.createElementNS(NS, 'circle'); c.setAttribute('cx', n.x); c.setAttribute('cy', n.y); c.setAttribute('r', n.d === depth ? 5 : 6.5); c.setAttribute('class', 'nd'); c.dataset.k = n.d + '-' + n.i; svg.appendChild(c); });
+    var running = false;
+    function run() {
+      if (running) return; running = true;
+      $$('.hit', svg).forEach(function (x) { x.classList.remove('hit'); });
+      var leaf = Math.floor(Math.random() * Math.pow(2, depth)), step = 0;
+      (function go() {
+        var ii = leaf >> (depth - step), k = step + '-' + ii;
+        $$('[data-k="' + k + '"]', svg).forEach(function (x) { x.classList.add('hit'); });
+        step++;
+        if (step <= depth) setTimeout(go, reduce ? 0 : 260); else running = false;
+      })();
+    }
+    $('#treeRun').addEventListener('click', run);
+    if ('IntersectionObserver' in window) { var o = new IntersectionObserver(function (es) { if (es[0].isIntersecting) { run(); o.disconnect(); } }, { threshold: 0.6 }); o.observe(svg); }
+  })();
 
-  // Reveal on scroll
-  const io = new IntersectionObserver((entries) => {
-    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('in'); });
-  }, { threshold: 0.1 });
-  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+  /* ---------- Ternary grid ---------- */
+  (function () {
+    var host = $('#tern'), cells = [];
+    for (var i = 0; i < 24 * 8; i++) { var s = document.createElement('span'); host.appendChild(s); cells.push(s); }
+    function shuffle() { cells.forEach(function (c) { var r = Math.random(); c.className = r < 0.34 ? 'n' : r < 0.66 ? '' : 'p'; }); }
+    shuffle(); $('#ternShuffle').addEventListener('click', shuffle);
+  })();
 
-  // Skill fill animation
-  const skillIO = new IntersectionObserver((entries) => {
-    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('in'); });
-  }, { threshold: 0.3 });
-  document.querySelectorAll('.skill-fill').forEach(el => skillIO.observe(el));
+  /* ---------- SHVQ bars ---------- */
+  (function () {
+    var bars = $$('#shvqBars .bar i');
+    var go = function () { bars.forEach(function (b) { b.style.width = b.dataset.w + '%'; }); };
+    if ('IntersectionObserver' in window && !reduce) { var o = new IntersectionObserver(function (es) { if (es[0].isIntersecting) { go(); o.disconnect(); } }, { threshold: 0.5 }); o.observe($('#shvqBars')); } else go();
+  })();
 
-  // Counter animation
-  const counterIO = new IntersectionObserver((entries) => {
-    entries.forEach(e => {
-      if (e.isIntersecting && !e.target.dataset.done) {
-        e.target.dataset.done = '1';
-        const target = parseFloat(e.target.dataset.count);
-        const suffix = e.target.dataset.suffix || '';
-        const isFloat = target % 1 !== 0;
-        let cur = 0;
-        const step = target / 60;
-        const tick = () => {
-          cur += step;
-          if (cur >= target) {
-            e.target.textContent = (isFloat ? target.toFixed(1) : Math.round(target)) + suffix;
-          } else {
-            e.target.textContent = (isFloat ? cur.toFixed(1) : Math.round(cur)) + suffix;
-            requestAnimationFrame(tick);
-          }
-        };
-        tick();
+  /* ---------- GCE illustration ---------- */
+  (function () {
+    var svg = $('#gceSvg'), seed = 7, rnd = function () { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; };
+    var anchors = [[80, 60], [210, 95], [330, 45], [405, 100]];
+    anchors.forEach(function (a, ai) {
+      for (var k = 0; k < 9; k++) {
+        var ang = rnd() * Math.PI * 2, r = 16 + rnd() * 32, x = a[0] + Math.cos(ang) * r, y = a[1] + Math.sin(ang) * r * 0.8;
+        var ln = document.createElementNS(NS, 'line'); ln.setAttribute('x1', a[0]); ln.setAttribute('y1', a[1]); ln.setAttribute('x2', x); ln.setAttribute('y2', y); ln.setAttribute('class', 'link'); svg.appendChild(ln);
+        var c = document.createElementNS(NS, 'circle'); c.setAttribute('cx', x); c.setAttribute('cy', y); c.setAttribute('r', 3); c.setAttribute('class', 'res-dot'); svg.appendChild(c);
       }
+      if (ai < anchors.length - 1) { var b = anchors[ai + 1], l2 = document.createElementNS(NS, 'line'); l2.setAttribute('x1', a[0]); l2.setAttribute('y1', a[1]); l2.setAttribute('x2', b[0]); l2.setAttribute('y2', b[1]); l2.setAttribute('class', 'link'); l2.setAttribute('stroke-dasharray', '4 4'); svg.insertBefore(l2, svg.firstChild); }
     });
-  }, { threshold: 0.5 });
-  document.querySelectorAll('.counter').forEach(el => counterIO.observe(el));
+    anchors.forEach(function (a) { var c = document.createElementNS(NS, 'circle'); c.setAttribute('cx', a[0]); c.setAttribute('cy', a[1]); c.setAttribute('r', 9); c.setAttribute('class', 'anchor'); svg.appendChild(c); });
+  })();
 
-  // Local time
-  function updateTime() {
-    const d = new Date();
-    const t = d.toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit', hour12: false, timeZone: 'Asia/Kolkata' });
-    const el = document.getElementById('time');
-    if (el) el.textContent = 'IST ' + t;
+  /* ---------- Cursor ring & magnetic buttons (fine pointers only) ---------- */
+  if (!reduce && window.matchMedia && window.matchMedia('(pointer: fine)').matches) {
+    var ring = $('#cursorRing'), mx = 0, my = 0, rx = 0, ry = 0, started = false;
+    window.addEventListener('mousemove', function (e) { mx = e.clientX; my = e.clientY; if (!started) { started = true; rx = mx; ry = my; ring.classList.add('on'); } });
+    (function loop() { rx += (mx - rx) * 0.2; ry += (my - ry) * 0.2; ring.style.left = rx + 'px'; ring.style.top = ry + 'px'; requestAnimationFrame(loop); })();
+    document.addEventListener('mouseover', function (e) { ring.classList.toggle('hover', !!(e.target.closest && e.target.closest('a, button, summary, input, textarea, select'))); });
+    $$('[data-magnetic]').forEach(function (b) {
+      b.addEventListener('mousemove', function (e) { var r = b.getBoundingClientRect(); b.style.transform = 'translate(' + ((e.clientX - r.left - r.width / 2) * 0.18) + 'px,' + ((e.clientY - r.top - r.height / 2) * 0.28) + 'px)'; });
+      b.addEventListener('mouseleave', function () { b.style.transform = ''; });
+    });
   }
-  updateTime(); setInterval(updateTime, 30000);
+
+  /* ---------- Copy email, contact form ---------- */
+  function copyText(t) {
+    if (navigator.clipboard && navigator.clipboard.writeText) return navigator.clipboard.writeText(t);
+    return new Promise(function (res, rej) { var ta = document.createElement('textarea'); ta.value = t; ta.style.position = 'fixed'; ta.style.opacity = '0'; document.body.appendChild(ta); ta.select(); try { document.execCommand('copy') ? res() : rej(); } catch (e) { rej(e); } document.body.removeChild(ta); });
+  }
+  var copyEmail = function () { copyText(EMAIL).then(function () { toast('Email copied — ' + EMAIL); }, function () { toast('Couldn’t copy — ' + EMAIL); }); };
+  $('#copyEmail').addEventListener('click', copyEmail);
+  $('#msgForm').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var n = $('#fName').value.trim(), m = $('#fMsg').value.trim(), t = $('#fTopic').value;
+    if (!n || !m) { toast('Please add your name and a short message.'); (n ? $('#fMsg') : $('#fName')).focus(); return; }
+    window.location.href = 'mailto:' + EMAIL + '?subject=' + encodeURIComponent(t + ' — from ' + n) + '&body=' + encodeURIComponent(m + '\n\n— ' + n);
+  });
+
+  /* ---------- Command palette ---------- */
+  var pal = $('#palette'), palInput = $('#palInput'), palList = $('#palList');
+  var commands = [
+    { l: 'About', h: 'Go to', f: function () { go('about'); } }, { l: 'Experience', h: 'Go to', f: function () { go('experience'); } },
+    { l: 'Skills', h: 'Go to', f: function () { go('skills'); } }, { l: 'Projects', h: 'Go to', f: function () { go('projects'); } },
+    { l: 'Research', h: 'Go to', f: function () { go('research'); } }, { l: 'Live dashboard', h: 'Go to', f: function () { go('live'); } },
+    { l: 'Credentials & education', h: 'Go to', f: function () { go('credentials'); } }, { l: 'Contact', h: 'Go to', f: function () { go('contact'); } },
+    { l: 'Download resume (PDF)', h: 'Action', f: function () { var a = document.createElement('a'); a.href = 'Omkar_Khurd_AI_Engineer_Resume.pdf'; a.download = ''; a.click(); } },
+    { l: 'Copy email address', h: 'Action', f: copyEmail },
+    { l: 'Open GitHub', h: 'Link', f: function () { window.open('https://github.com/' + GH_USER, '_blank', 'noopener'); } },
+    { l: 'Open LinkedIn', h: 'Link', f: function () { window.open('https://www.linkedin.com/in/omkar-khurd-98a631166/', '_blank', 'noopener'); } },
+    { l: 'Open Hugging Face', h: 'Link', f: function () { window.open('https://huggingface.co/' + HF_USER, '_blank', 'noopener'); } },
+    { l: 'Open GenIntAI Lab', h: 'Link', f: function () { window.open('https://genintai.in', '_blank', 'noopener'); } }
+  ];
+  function go(id) { var t = document.getElementById(id); if (t) t.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' }); }
+  var sel = 0, shown = [];
+  function renderPal() {
+    var q = palInput.value.trim().toLowerCase(); palList.textContent = '';
+    shown = commands.filter(function (c) { return !q || (c.l + ' ' + c.h).toLowerCase().indexOf(q) > -1; });
+    if (sel >= shown.length) sel = 0;
+    shown.forEach(function (c, i) {
+      var li = el('li'), b = el('button'); b.type = 'button'; b.setAttribute('role', 'option'); b.setAttribute('aria-selected', String(i === sel));
+      b.appendChild(el('span', '', c.l)); b.appendChild(el('small', '', c.h));
+      b.addEventListener('click', function () { run(c); }); b.addEventListener('mousemove', function () { sel = i; $$('#palList button').forEach(function (x, j) { x.setAttribute('aria-selected', String(j === i)); }); });
+      li.appendChild(b); palList.appendChild(li);
+    });
+    if (!shown.length) palList.appendChild(el('li', 'empty', 'No matches'));
+  }
+  function run(c) { pal.close(); setTimeout(c.f, 60); }
+  function openPal() { if (!pal.showModal) return; closeMenu(); palInput.value = ''; sel = 0; renderPal(); pal.showModal(); palInput.focus(); }
+  if (!pal.showModal) $('#palBtn').style.display = 'none';
+  $('#palBtn').addEventListener('click', openPal);
+  palInput.addEventListener('input', function () { sel = 0; renderPal(); });
+  pal.addEventListener('keydown', function (e) {
+    if (e.key === 'ArrowDown') { e.preventDefault(); sel = Math.min(shown.length - 1, sel + 1); renderPal(); }
+    else if (e.key === 'ArrowUp') { e.preventDefault(); sel = Math.max(0, sel - 1); renderPal(); }
+    else if (e.key === 'Enter') { e.preventDefault(); if (shown[sel]) run(shown[sel]); }
+  });
+  pal.addEventListener('click', function (e) { if (e.target === pal) pal.close(); });
+  document.addEventListener('keydown', function (e) { if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); pal.open ? pal.close() : openPal(); } });
+
+  /* =====================================================
+     LIVE DATA  (browser → public APIs, cached, with snapshot fallback)
+     ===================================================== */
+  var SNAP_DATE = '2 Dec 2026';
+  var SNAP = {
+    gh: { repos: 10, followers: 0, since: '2021' },
+    hf: { ds: 5900, dsAll: true, md: 0 },
+    medium: [{ title: 'Graph-Compressed Embeddings: Why Your RAG Pipeline Doesn’t Need to Store Every Vector in Full', link: 'https://medium.com/@omkarkhurd7387/graph-compressed-embeddings-why-your-rag-pipeline-doesnt-need-to-store-every-vector-in-full-4ebad8238386' }]
+  };
+  function fetchJSON(url, ttlMin) {
+    var key = 'pf1:' + url, c = store.get(key);
+    if (c) { try { var o = JSON.parse(c); if (Date.now() - o.t < (ttlMin || 10) * 60000) return Promise.resolve(o.d); } catch (e) {} }
+    var ctl = window.AbortController ? new AbortController() : null, to = setTimeout(function () { if (ctl) ctl.abort(); }, 9000);
+    return fetch(url, { headers: { Accept: 'application/json' }, signal: ctl ? ctl.signal : undefined }).then(function (r) { clearTimeout(to); if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); }).then(function (d) { store.set(key, JSON.stringify({ t: Date.now(), d: d })); return d; });
+  }
+  function setState(id, state) { var p = document.getElementById(id); if (!p) return; p.dataset.state = state; var b = $('[data-badge]', p); if (b) b.textContent = state === 'live' ? 'Live' : state === 'snapshot' ? 'Snapshot · ' + SNAP_DATE : 'Loading'; }
+  function ago(iso) {
+    var s = (Date.now() - new Date(iso).getTime()) / 1000; if (!isFinite(s)) return '';
+    var u = [['year', 31536000], ['month', 2592000], ['day', 86400], ['hour', 3600], ['minute', 60]];
+    var rtf = window.Intl && Intl.RelativeTimeFormat ? new Intl.RelativeTimeFormat('en', { numeric: 'auto' }) : null;
+    for (var i = 0; i < u.length; i++) if (s >= u[i][1]) { var v = Math.floor(s / u[i][1]); return rtf ? rtf.format(-v, u[i][0]) : v + ' ' + u[i][0] + (v > 1 ? 's' : '') + ' ago'; }
+    return 'just now';
+  }
+  function feedItem(icon, title, sub, when, href) {
+    var li = el('li'); li.appendChild(el('span', 'ic', icon));
+    var w = el('span', 'what'), t;
+    if (href) { t = el('a'); t.href = href; t.target = '_blank'; t.rel = 'noopener'; } else t = el('span');
+    t.appendChild(el('b', '', title)); w.appendChild(t); if (sub) w.appendChild(el('small', '', sub));
+    li.appendChild(w); if (when) li.appendChild(el('span', 'when', when)); return li;
+  }
+  function emptyList(ul, msg, linkHref, linkLabel) {
+    ul.textContent = ''; var li = el('li', 'empty', msg + ' ');
+    if (linkHref) { var a = el('a', 'c-accent', linkLabel); a.href = linkHref; a.target = '_blank'; a.rel = 'noopener'; a.style.textDecoration = 'underline'; li.appendChild(a); }
+    ul.appendChild(li);
+  }
+
+  /* hero aggregate state */
+  var hero = { gh: null, push: null, hf: null };
+  function renderHero() {
+    var anyLive = hero.gh === 'live' || hero.hf === 'live' || hero.push === 'live';
+    setState('heroLive', anyLive ? 'live' : (hero.gh && hero.hf ? 'snapshot' : 'loading'));
+  }
+
+  /* --- GitHub --- */
+  function loadGitHub() {
+    var base = 'https://api.github.com/';
+    var pUser = fetchJSON(base + 'users/' + GH_USER, 15);
+    var pEvents = fetchJSON(base + 'users/' + GH_USER + '/events/public?per_page=30', 5);
+    var pCommits = fetchJSON(base + 'repos/' + GH_ORG + '/' + RESEARCH_REPO + '/commits?per_page=5', 10);
+    var pHeat = fetchJSON('https://github-contributions-api.jogruber.de/v4/' + GH_USER + '?y=last', 60);
+
+    pUser.then(function (u) {
+      $('#ghRepos').textContent = u.public_repos != null ? u.public_repos : '—';
+      $('#ghSince').textContent = u.created_at ? new Date(u.created_at).getFullYear() : '—';
+      $('#hGh').textContent = u.public_repos + ' public repos'; hero.gh = 'live';
+    }).catch(function () {
+      $('#ghRepos').textContent = SNAP.gh.repos; $('#ghSince').textContent = SNAP.gh.since; $('#hGh').textContent = SNAP.gh.repos + ' public repos';
+      var s = el('small', '', 'snapshot'); $('#hGh').appendChild(s); hero.gh = 'snapshot';
+    }).then(function () { renderHero(); });
+
+    pHeat.then(function (d) {
+      var list = (d && d.contributions) || []; if (!list.length) throw new Error('empty');
+      var host = $('#heat'); host.textContent = '';
+      // pad so first column starts on Sunday
+      var first = new Date(list[0].date + 'T00:00:00Z').getUTCDay(); for (var i = 0; i < first; i++) { var sp = el('i'); sp.style.visibility = 'hidden'; host.appendChild(sp); }
+      list.forEach(function (c) { var cell = el('i', c.level ? 'l' + c.level : ''); cell.title = c.count + ' contribution' + (c.count === 1 ? '' : 's') + ' on ' + c.date; host.appendChild(cell); });
+      var total = d.total && (d.total.lastYear != null ? d.total.lastYear : Object.keys(d.total).reduce(function (a, k) { return a + d.total[k]; }, 0));
+      $('#ghContrib').textContent = total != null ? total.toLocaleString('en-US') : '—'; $('#heatNote').textContent = 'public + private contributions';
+      var sc = $('#heatScroll'); sc.scrollLeft = sc.scrollWidth;
+      setState('pGh', 'live');
+    }).catch(function () {
+      var host = $('#heat'); host.textContent = ''; for (var i = 0; i < 7 * 53; i++) host.appendChild(el('i'));
+      $('#ghContrib').textContent = '—'; $('#heatNote').textContent = 'heatmap unavailable right now';
+      setState('pGh', 'snapshot');
+    });
+
+    pEvents.then(function (ev) {
+      var ul = $('#actList'); ul.textContent = '';
+      var rows = (ev || []).filter(function (e) { return ['PushEvent', 'CreateEvent', 'PullRequestEvent', 'IssuesEvent', 'ForkEvent', 'WatchEvent', 'ReleaseEvent', 'PublicEvent'].indexOf(e.type) > -1; }).slice(0, 6);
+      if (!rows.length) { emptyList(ul, 'No recent public activity.', 'https://github.com/' + GH_USER, 'See GitHub profile'); setState('pAct', 'live'); return; }
+      rows.forEach(function (e) {
+        var repo = e.repo && e.repo.name ? e.repo.name : '', p = e.payload || {}, label, icon = '•';
+        if (e.type === 'PushEvent') { var n = p.size != null ? p.size : (p.commits ? p.commits.length : 0); label = 'Pushed ' + (n ? n + ' commit' + (n > 1 ? 's' : '') : 'changes'); icon = '⬆'; }
+        else if (e.type === 'CreateEvent') { label = 'Created ' + (p.ref_type || 'repo') + (p.ref ? ' ' + p.ref : ''); icon = '＋'; }
+        else if (e.type === 'PullRequestEvent') { label = (p.action || 'Updated') + ' a pull request'; icon = '⇄'; }
+        else if (e.type === 'IssuesEvent') { label = (p.action || 'Updated') + ' an issue'; icon = '!'; }
+        else if (e.type === 'ForkEvent') { label = 'Forked'; icon = '⑂'; }
+        else if (e.type === 'WatchEvent') { label = 'Starred'; icon = '★'; }
+        else if (e.type === 'ReleaseEvent') { label = 'Published a release'; icon = '⚑'; }
+        else { label = 'Made a repo public'; icon = '◎'; }
+        ul.appendChild(feedItem(icon, label, repo, ago(e.created_at), repo ? 'https://github.com/' + repo : null));
+      });
+      var push = (ev || []).filter(function (e) { return e.type === 'PushEvent'; })[0];
+      if (push) { $('#hPush').textContent = push.repo.name.split('/').pop(); $('#hPush').appendChild(el('small', '', ago(push.created_at))); hero.push = 'live'; }
+      else { $('#hPush').textContent = 'No recent public push'; }
+      setState('pAct', 'live'); renderHero();
+    }).catch(function () {
+      emptyList($('#actList'), 'GitHub activity couldn’t be loaded right now.', 'https://github.com/' + GH_USER, 'Open the profile');
+      $('#hPush').textContent = 'unavailable'; setState('pAct', 'snapshot'); renderHero();
+    });
+
+    pCommits.then(function (cs) {
+      var ul = $('#commitList'); ul.textContent = ''; if (!cs || !cs.length) throw new Error('empty');
+      cs.slice(0, 5).forEach(function (c) {
+        var msg = ((c.commit && c.commit.message) || '').split('\n')[0].slice(0, 90), href = safeUrl(c.html_url, ['github.com']);
+        ul.appendChild(feedItem('⌥', msg || 'Commit', (c.sha || '').slice(0, 7), ago(c.commit && c.commit.author && c.commit.author.date), href));
+      });
+      setState('pRes', 'live');
+    }).catch(function () { emptyList($('#commitList'), 'Commits couldn’t be loaded right now.', 'https://github.com/' + GH_ORG + '/' + RESEARCH_REPO, 'Open the repo'); setState('pRes', 'snapshot'); });
+  }
+
+  /* --- Hugging Face --- */
+  function loadHF() {
+    var q = '?expand%5B%5D=downloads&expand%5B%5D=downloadsAllTime&expand%5B%5D=likes&expand%5B%5D=lastModified';
+    function stat(j) {
+      var all = j.downloadsAllTime != null, dl = all ? j.downloadsAllTime : j.downloads;
+      return { text: (dl != null ? fmtNum(dl) + (all ? ' downloads (all time)' : ' downloads (30 days)') : 'downloads n/a') + ' · ' + (j.likes || 0) + ' likes' + (j.lastModified ? ' · updated ' + ago(j.lastModified) : ''), dl: dl, all: all };
+    }
+    var a = fetchJSON('https://huggingface.co/api/datasets/' + HF_USER + '/Marathi-OCR' + q, 30);
+    var b = fetchJSON('https://huggingface.co/api/models/' + HF_USER + '/Hindi_Tokenizer' + q, 30);
+    var okA = false, okB = false;
+    a.then(function (j) {
+      var s = stat(j); $('#hfDsStat').textContent = s.text; okA = true;
+      if (s.dl != null) { $('#projHfDl').textContent = fmtNum(s.dl); $('#projHfLbl').textContent = s.all ? 'downloads (all time)' : 'downloads (30 days)'; $('#hHf').textContent = fmtNum(s.dl) + ' dataset downloads'; hero.hf = 'live'; }
+    }).catch(function () { $('#hfDsStat').textContent = fmtNum(SNAP.hf.ds) + ' downloads · snapshot'; $('#hHf').textContent = fmtNum(SNAP.hf.ds) + ' dataset downloads'; hero.hf = hero.hf || 'snapshot'; });
+    b.then(function (j) { $('#hfMdStat').textContent = stat(j).text; okB = true; }).catch(function () { $('#hfMdStat').textContent = 'snapshot — open on Hugging Face for current stats'; });
+    Promise.all([a.catch(function () {}), b.catch(function () {})]).then(function () { setState('pHf', okA || okB ? 'live' : 'snapshot'); renderHero(); });
+  }
+
+  /* --- Medium (via rss2json) --- */
+  function loadMedium() {
+    var url = 'https://api.rss2json.com/v1/api.json?rss_url=' + encodeURIComponent('https://medium.com/feed/@' + MEDIUM);
+    fetchJSON(url, 60).then(function (d) {
+      var items = (d && d.items) || []; if (d.status && d.status !== 'ok') throw new Error('bad'); if (!items.length) throw new Error('empty');
+      var ul = $('#medList'); ul.textContent = '';
+      items.slice(0, 4).forEach(function (it) {
+        var href = safeUrl(it.link, ['medium.com']); if (!href) return;
+        ul.appendChild(feedItem('✍', it.title || 'Untitled', (it.categories || []).slice(0, 3).join(' · '), it.pubDate ? ago(it.pubDate.replace(' ', 'T') + 'Z') : '', href));
+      });
+      if (!ul.children.length) throw new Error('none');
+      setState('pMed', 'live');
+    }).catch(function () {
+      var ul = $('#medList'); ul.textContent = '';
+      SNAP.medium.forEach(function (m) { ul.appendChild(feedItem('✍', m.title, 'Medium', '', m.link)); });
+      setState('pMed', 'snapshot');
+    });
+  }
+
+  var started = false;
+  function startLive() { if (started) return; started = true; loadGitHub(); loadHF(); loadMedium(); }
+  if ('IntersectionObserver' in window) {
+    var lio = new IntersectionObserver(function (es) { if (es.some(function (e) { return e.isIntersecting; })) { startLive(); lio.disconnect(); } }, { rootMargin: '600px 0px' });
+    lio.observe($('#live')); lio.observe($('#top'));
+  } else startLive();
+  setTimeout(startLive, 800); // hero card should populate quickly
+})();
 </script>
 </body>
 </html>
